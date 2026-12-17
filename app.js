@@ -1,1135 +1,1379 @@
 (function () {
   "use strict";
 
-  /* -----------------------------------------------------------
-   * 1. Photo Manifest (all 14 optimized photos)
-   *    Ordered so the warmest portraits appear prominently first
-   * --------------------------------------------------------- */
+  /* =========================================================================
+   * 1. All 14 High-Resolution Photos (100% file:// & https:// compatible)
+   * ======================================================================= */
   const PHOTOS = [
-    { id: "02", caption: "夜色与你，都刚刚好", thumb: "photos/thumbs/02.jpg", full: "photos/02.jpg", focusY: 0.36 },
-    { id: "05", caption: "冬日里的毛绒绒", thumb: "photos/thumbs/05.jpg", full: "photos/05.jpg", focusY: 0.24 },
-    { id: "01", caption: "灯火暖融融的一刻", thumb: "photos/thumbs/01.jpg", full: "photos/01.jpg", focusY: 0.26 },
-    { id: "13", caption: "湖畔的粉色暮色", thumb: "photos/thumbs/13.jpg", full: "photos/13.jpg", focusY: 0.30 },
-    { id: "08", caption: "眉眼弯弯的温柔", thumb: "photos/thumbs/08.jpg", full: "photos/08.jpg", focusY: 0.32 },
-    { id: "11", caption: "藏在紫色花海里", thumb: "photos/thumbs/11.jpg", full: "photos/11.jpg", focusY: 0.28 },
-    { id: "03", caption: "晚风轻拂的湖面", thumb: "photos/thumbs/03.jpg", full: "photos/03.jpg", focusY: 0.26 },
-    { id: "10", caption: "一起分享的好味道", thumb: "photos/thumbs/10.jpg", full: "photos/10.jpg", focusY: 0.24 },
-    { id: "06", caption: "比个耶的好心情", thumb: "photos/thumbs/06.jpg", full: "photos/06.jpg", focusY: 0.34 },
-    { id: "09", caption: "风和日丽的水岸", thumb: "photos/thumbs/09.jpg", full: "photos/09.jpg", focusY: 0.35, landscape: true },
-    { id: "14", caption: "俏皮可爱的瞬间", thumb: "photos/thumbs/14.jpg", full: "photos/14.jpg", focusY: 0.30 },
-    { id: "07", caption: "散步时的微光", thumb: "photos/thumbs/07.jpg", full: "photos/07.jpg", focusY: 0.22 },
-    { id: "12", caption: "干净清爽的微笑", thumb: "photos/thumbs/12.jpg", full: "photos/12.jpg", focusY: 0.28 },
-    { id: "04", caption: "笑得超开心的一天", thumb: "photos/thumbs/04.jpg", full: "photos/04.jpg", focusY: 0.20 },
+    { src: "photos/02.jpg", title: "Winter Light", note: "夜色与你，都刚刚好", focusY: 0.36 },
+    { src: "photos/05.jpg", title: "Soft Snow", note: "冬日里的毛绒绒", focusY: 0.24 },
+    { src: "photos/01.jpg", title: "Golden Glow", note: "灯火暖融融的一刻", focusY: 0.25 },
+    { src: "photos/13.jpg", title: "Pink Dusk", note: "湖畔的粉色暮色", focusY: 0.30 },
+    { src: "photos/08.jpg", title: "Sweet Smile", note: "眉眼弯弯的温柔", focusY: 0.32 },
+    { src: "photos/11.jpg", title: "Blooming Joy", note: "藏在紫色花海里", focusY: 0.28 },
+    { src: "photos/03.jpg", title: "Evening Breeze", note: "晚风轻拂的湖面", focusY: 0.26 },
+    { src: "photos/10.jpg", title: "Cozy Moments", note: "一起分享的好味道", focusY: 0.24 },
+    { src: "photos/06.jpg", title: "Little Sparkle", note: "比个耶的好心情", focusY: 0.34 },
+    { src: "photos/09.jpg", title: "Sunny Shore", note: "风和日丽的水岸", focusY: 0.36, landscape: true },
+    { src: "photos/14.jpg", title: "Softly, Softly", note: "俏皮可爱的瞬间", focusY: 0.30 },
+    { src: "photos/07.jpg", title: "Starry Walk", note: "散步时的微光", focusY: 0.22 },
+    { src: "photos/12.jpg", title: "Warm Hugs", note: "干净清爽的微笑", focusY: 0.28 },
+    { src: "photos/04.jpg", title: "Pure Happiness", note: "笑得超开心的一天", focusY: 0.20 },
   ];
 
-  const WISHES = [
-    "圣诞快乐 🎄",
-    "平安喜乐 ❄️",
-    "岁岁常欢愉 ✨",
-    "万事皆胜意 🎀",
-    "冬日温暖常伴 💌",
-    "永远闪闪发光 🌟",
-    "所愿皆如期 🎁",
-    "好运撞个满怀 🦌",
-    "开心不止今天 💫",
-    "Merry Christmas ✨",
+  const BLESSINGS = [
+    {
+      card: "Warm Wishes",
+      dark: true,
+      en1: "May your Christmas be",
+      en2: "filled with joy, happiness,",
+      en3: "and warm holiday cheer.",
+      cn: "愿你平安喜乐，岁岁常欢愉",
+    },
+    {
+      card: "Peace & Love",
+      dark: true,
+      en1: "Every winter night shines",
+      en2: "a little brighter with all",
+      en3: "our precious memories.",
+      cn: "把每一帧温柔，都珍藏进冬日星河",
+    },
+    {
+      card: "A Little Joy",
+      dark: false,
+      en1: "Wishing you soft snow,",
+      en2: "bright stars overhead, and",
+      en3: "sweetness in every day.",
+      cn: "愿新雪如约而至，万事皆胜意",
+    },
+    {
+      card: "Winter Stars",
+      dark: true,
+      en1: "May gentle starlight",
+      en2: "guide your winter dreams",
+      en3: "into a wonderful new year.",
+      cn: "愿你永远闪闪发光，所念皆如愿",
+    },
+    {
+      card: "Cozy Moments",
+      dark: false,
+      en1: "Wrapped in winter warmth,",
+      en2: "laughter, and the magic",
+      en3: "of being together.",
+      cn: "岁末将至，温暖与美好常伴左右",
+    },
+    {
+      card: "Holiday Cheer",
+      dark: true,
+      en1: "Here is to sparkling lights,",
+      en2: "warm hugs, and endless",
+      en3: "reasons to smile.",
+      cn: "开心不止圣诞，浪漫不止今冬",
+    },
+    {
+      card: "Christmas Eve",
+      dark: true,
+      en1: "Underneath the mistletoe",
+      en2: "and golden ribbons, every",
+      en3: "wish belongs to you.",
+      cn: "圣诞快乐，致最珍贵的你",
+    },
+    {
+      card: "Soft Snow",
+      dark: false,
+      en1: "Like snowflakes falling",
+      en2: "softly in the pink dusk,",
+      en3: "may peace embrace you.",
+      cn: "凛冬散尽，星河长明，喜乐安宁",
+    },
   ];
 
-  /* -----------------------------------------------------------
-   * 2. DOM References & App State
-   * --------------------------------------------------------- */
-  const loader = document.getElementById("loader");
-  const loaderFill = document.getElementById("loaderFill");
-  const stageCard = document.getElementById("stageCard");
-  const sceneCanvas = document.getElementById("sceneCanvas");
-  const fxCanvas = document.getElementById("fxCanvas");
-  const wishLayer = document.getElementById("wishLayer");
-
-  const btnMusic = document.getElementById("btnMusic");
-  const btnGesture = document.getElementById("btnGesture");
-  const btnGalaxy = document.getElementById("btnGalaxy");
-  const btnSnow = document.getElementById("btnSnow");
-  const btnBless = document.getElementById("btnBless");
-  const btnDemo = document.getElementById("btnDemo");
-  const btnPrev = document.getElementById("btnPrev");
-  const btnView = document.getElementById("btnView");
-  const btnNext = document.getElementById("btnNext");
-
-  const lightbox = document.getElementById("lightbox");
-  const lbCard = document.getElementById("lbCard");
-  const lbImg = document.getElementById("lbImg");
-  const lbCaption = document.getElementById("lbCaption");
-  const lbCounter = document.getElementById("lbCounter");
-  const lbPrev = document.getElementById("lbPrev");
-  const lbNext = document.getElementById("lbNext");
-  const lbDots = document.getElementById("lbDots");
-
-  const blessModal = document.getElementById("blessModal");
-  const btnMoreWish = document.getElementById("btnMoreWish");
-  const btnCloseBless = document.getElementById("btnCloseBless");
-
-  const gestureHud = document.getElementById("gestureHud");
-  const gestureVideo = document.getElementById("gestureVideo");
-  const gestureStatus = document.getElementById("gestureStatus");
+  /* =========================================================================
+   * 2. DOM Elements & State
+   * ======================================================================= */
+  const canvas = document.getElementById("albumCanvas");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const stageEl = document.getElementById("stage");
+  const hintEl = document.getElementById("hint");
   const toastEl = document.getElementById("toast");
 
+  const audioBtn = document.getElementById("audioBtn");
+  const cameraBtn = document.getElementById("cameraBtn");
+  const expandBtn = document.getElementById("expandBtn");
+  const stormBtn = document.getElementById("stormBtn");
+  const wishBtn = document.getElementById("wishBtn");
+  const autoBtn = document.getElementById("autoBtn");
+  const prevBtn = document.getElementById("prevBtn");
+  const memoryBtn = document.getElementById("memoryBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  const camHud = document.getElementById("camHud");
+  const camVideo = document.getElementById("camVideo");
+  const camStatus = document.getElementById("camStatus");
+
+  let viewW = 800;
+  let viewH = 600;
+  let dpr = 2;
+
   const state = {
-    galaxy: false,
-    galaxyMix: 0,
-    snowSwirl: false,
-    demo: false,
-    demoTimer: 0,
-    demoStep: 0,
-    currentIndex: 0,
-    lightboxOpen: false,
-    rotY: 0,
-    rotVelocity: 0.0028,
+    expanded: false,
+    expandMix: 0,       // 0 = tree, 1 = nebula
+    zoomed: false,
+    zoomMix: 0,         // 0 = in orbit, 1 = front-center zoomed
+    activePhoto: 0,
+    prevPhoto: 0,
+    slideOffset: 0,     // smooth horizontal slide animation (-1..1)
+    wishing: false,
+    wishMix: 0,         // 0 = off, 1 = blessing mode
+    wishIndex: 0,
+    wishSlide: 0,
+    stormEnergy: 0,     // 0..1 decaying swirl storm burst
+    autoTour: false,
+    autoTimer: 0,
+    autoPhase: 0,
+
+    rotY: 0,            // continuous 3D rotation angle
+    rotVel: 0.16,       // rad/sec
     targetRotY: null,
-    isDragging: false,
+
+    dragging: false,
+    dragMoved: false,
     dragStartX: 0,
     dragStartY: 0,
     dragLastX: 0,
-    dragMoved: false,
-    highlightIdx: -1,
-    highlightTimer: 0,
-    musicPlaying: false,
-    gestureActive: false,
+    swipeDeltaX: 0,
+
+    musicOn: false,
+    cameraOn: false,
   };
 
-  let toastTimeout = null;
-  function showToast(msg, duration = 2200) {
+  let toastTimer = null;
+  function showToast(msg, ms = 2100) {
     toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => toastEl.classList.remove("show"), duration);
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, ms);
   }
 
-  /* -----------------------------------------------------------
-   * 3. Ambient 2D Snowflakes & Sparkles Overlay (crisp on pink)
-   * --------------------------------------------------------- */
-  const fxCtx = fxCanvas.getContext("2d");
-  let fxW = 1, fxH = 1, fxDpr = 1;
-  const ambientFlakes = [];
-  const ambientStars = [];
-
-  function initAmbientFX() {
-    for (let i = 0; i < 18; i++) {
-      ambientFlakes.push({
-        x: Math.random(),
-        y: Math.random(),
-        r: 4 + Math.random() * 10,
-        speedY: 0.00025 + Math.random() * 0.00045,
-        speedX: (Math.random() - 0.5) * 0.00022,
-        rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.012,
-        alpha: 0.35 + Math.random() * 0.48,
-      });
-    }
-    for (let i = 0; i < 42; i++) {
-      ambientStars.push({
-        x: Math.random(),
-        y: Math.random() * 0.92,
-        r: 1 + Math.random() * 2.1,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.02 + Math.random() * 0.04,
-      });
-    }
+  function damp(current, target, lambda, dt) {
+    return current + (target - current) * (1 - Math.exp(-lambda * dt));
   }
 
-  function drawSnowflakeGlyph(ctx, x, y, r, rot, alpha) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rot);
-    ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
-    ctx.lineWidth = Math.max(1, r * 0.14);
-    ctx.lineCap = "round";
-    for (let i = 0; i < 6; i++) {
-      ctx.rotate(Math.PI / 3);
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(0, -r);
-      ctx.moveTo(0, -r * 0.55);
-      ctx.lineTo(-r * 0.28, -r * 0.78);
-      ctx.moveTo(0, -r * 0.55);
-      ctx.lineTo(r * 0.28, -r * 0.78);
-      ctx.stroke();
-    }
-    ctx.restore();
+  function smoothstep(t) {
+    const x = Math.max(0, Math.min(1, t));
+    return x * x * (3 - 2 * x);
   }
 
-  function updateAmbientFX(time) {
-    fxCtx.clearRect(0, 0, fxW, fxH);
-    const swirlBoost = state.snowSwirl ? 3.2 : 1.0;
-
-    for (const s of ambientStars) {
-      const a = 0.2 + 0.65 * (0.5 + 0.5 * Math.sin(time * s.speed * 0.06 + s.phase));
-      fxCtx.fillStyle = `rgba(255, 255, 255, ${a})`;
-      fxCtx.beginPath();
-      fxCtx.arc(s.x * fxW, s.y * fxH, s.r, 0, Math.PI * 2);
-      fxCtx.fill();
-    }
-
-    for (const f of ambientFlakes) {
-      f.y += f.speedY * swirlBoost;
-      f.x += (f.speedX + Math.sin(time * 0.001 + f.rot) * 0.00018) * swirlBoost;
-      if (state.snowSwirl) f.x += 0.0014;
-      f.rot += f.rotSpeed * swirlBoost;
-      if (f.y > 1.06) { f.y = -0.06; f.x = Math.random(); }
-      if (f.x > 1.06) f.x = -0.06;
-      if (f.x < -0.06) f.x = 1.06;
-      drawSnowflakeGlyph(fxCtx, f.x * fxW, f.y * fxH, f.r, f.rot, f.alpha);
-    }
+  /* =========================================================================
+   * 3. Offscreen High-DPI Botanical Tree & Jewel Ornament Sprites
+   * ======================================================================= */
+  // Deterministic PRNG so the pine tree branches look richly sculpted every run
+  let seed = 20261225;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
   }
 
-  /* -----------------------------------------------------------
-   * 4. Three.js 3D Christmas Tree Scene
-   * --------------------------------------------------------- */
-  const renderer = new THREE.WebGLRenderer({
-    canvas: sceneCanvas,
-    antialias: true,
-    alpha: true,
-    powerPreference: "high-performance",
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  function lerpRgb(c1, c2, t) {
+    const k = Math.max(0, Math.min(1, t));
+    const r = Math.round(c1[0] + (c2[0] - c1[0]) * k);
+    const gg = Math.round(c1[1] + (c2[1] - c1[1]) * k);
+    const b = Math.round(c1[2] + (c2[2] - c1[2]) * k);
+    return `rgb(${r},${gg},${b})`;
+  }
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-  camera.position.set(0, 1.45, 12.0);
-  camera.lookAt(0, 0.68, 0);
-
-  // Rich studio lighting for deep emerald, crimson velvet, and glossy gold
-  const ambientLight = new THREE.AmbientLight(0xfff5f8, 0.62);
-  scene.add(ambientLight);
-
-  const keyLight = new THREE.DirectionalLight(0xfff3d6, 1.18);
-  keyLight.position.set(4.5, 8.5, 7.0);
-  scene.add(keyLight);
-
-  const rimLight = new THREE.DirectionalLight(0xffbfd8, 0.58);
-  rimLight.position.set(-5.5, 4.0, -5.0);
-  scene.add(rimLight);
-
-  const fillLight = new THREE.PointLight(0xffe09e, 0.72, 16);
-  fillLight.position.set(0, 4.2, 3.8);
-  scene.add(fillLight);
-
-  // Master rotating group for the entire tree & ornaments & photos
-  const treeGroup = new THREE.Group();
-  treeGroup.position.y = -0.15;
-  scene.add(treeGroup);
-
-  // Helper: create soft radial glow sprite texture
-  function makeGlowTexture(inner, mid, outer, size = 128) {
+  function bakeBotanicalTree() {
+    const tw = 1100;
+    const th = 1360;
     const c = document.createElement("canvas");
-    c.width = c.height = size;
-    const ctx = c.getContext("2d");
-    const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-    g.addColorStop(0, inner);
-    g.addColorStop(0.35, mid);
-    g.addColorStop(1, outer);
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, size, size);
-    return new THREE.CanvasTexture(c);
-  }
+    c.width = tw;
+    c.height = th;
+    const g = c.getContext("2d");
 
-  // Helper: create fluffy, textured pine-needle bough tuft sprite
-  function makePineTexture(size = 64) {
-    const c = document.createElement("canvas");
-    c.width = c.height = size;
-    const ctx = c.getContext("2d");
-    const cx = size / 2, cy = size / 2;
-    const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, cx * 0.78);
-    g.addColorStop(0, "rgba(255,255,255,0.95)");
-    g.addColorStop(0.45, "rgba(210,235,220,0.68)");
-    g.addColorStop(1, "rgba(180,220,195,0)");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(cx, cy, cx * 0.78, 0, Math.PI * 2);
-    ctx.fill();
-    // crisp radiating evergreen needle strokes
-    ctx.lineCap = "round";
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2 + (i % 2) * 0.18;
-      const len = cx * (0.58 + (i % 3) * 0.15);
-      ctx.strokeStyle = i % 2 === 0 ? "rgba(255,255,255,0.92)" : "rgba(200,230,212,0.72)";
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len);
-      ctx.stroke();
-    }
-    return new THREE.CanvasTexture(c);
-  }
+    const cx = tw * 0.5;
+    const topY = 108;
+    const botY = 1220;
+    const treeH = botY - topY;
+    const maxR = 438;
 
-  // Soft snowy mist beneath the tree
-  const groundTex = makeGlowTexture("rgba(255,255,255,0.92)", "rgba(255,244,249,0.52)", "rgba(255,240,246,0)", 256);
-  const groundMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(7.6, 7.6),
-    new THREE.MeshBasicMaterial({ map: groundTex, transparent: true, depthWrite: false, opacity: 0.9 })
-  );
-  groundMesh.rotation.x = -Math.PI / 2;
-  groundMesh.position.y = -1.78;
-  treeGroup.add(groundMesh);
+    // Soft warm inner ambient core shadow so zero gaps ever appear
+    const coreGrad = g.createLinearGradient(cx, topY, cx, botY);
+    coreGrad.addColorStop(0, "#073b24");
+    coreGrad.addColorStop(0.5, "#052d1b");
+    coreGrad.addColorStop(1, "#031e12");
+    g.fillStyle = coreGrad;
+    g.beginPath();
+    g.moveTo(cx, topY + 18);
+    g.lineTo(cx - maxR * 0.76, botY - 36);
+    g.quadraticCurveTo(cx, botY + 18, cx + maxR * 0.76, botY - 36);
+    g.closePath();
+    g.fill();
 
-  // Tree geometry parameters
-  const TREE_BOTTOM = -1.62;
-  const TREE_TOP = 3.68;
-  const TREE_HEIGHT = TREE_TOP - TREE_BOTTOM;
-  const TREE_MAX_R = 2.08;
+    // Generate frond descriptors once, then 2-pass paint:
+    // Pass 1 = deep under-foliage cushions; Pass 2 = 25,000+ razor-sharp botanical needles on top!
+    const fronds = [];
+    const tiers = 48;
+    for (let layer = 0; layer < tiers; layer++) {
+      const t = layer / (tiers - 1);
+      const yBase = topY + Math.pow(t, 0.96) * treeH;
+      const tierWave = 1 + 0.075 * Math.sin(t * Math.PI * 13);
+      const rSpan = (12 + Math.pow(t, 0.94) * maxR) * tierWave;
+      const frondCount = Math.max(4, Math.round(5 + t * 31));
 
-  function treeRadiusAt(t) {
-    // t = 0 at bottom, 1 at top; gentle tiered evergreen flare
-    const base = Math.pow(1 - t, 0.92) * TREE_MAX_R;
-    const tier = 1 + 0.085 * Math.sin(t * Math.PI * 10);
-    return Math.max(0.02, base * tier);
-  }
-
-  // Inner deep shadow core cone (opaque so front pine tufts depth-test cleanly over it!)
-  const coreGeo = new THREE.ConeGeometry(TREE_MAX_R * 0.62, TREE_HEIGHT * 0.90, 24, 8, false);
-  const coreMat = new THREE.MeshBasicMaterial({
-    color: 0x042614,
-  });
-  const coreCone = new THREE.Mesh(coreGeo, coreMat);
-  coreCone.position.y = TREE_BOTTOM + TREE_HEIGHT * 0.45;
-  coreCone.renderOrder = 0;
-  treeGroup.add(coreCone);
-
-  /* --- Lush Pine Foliage Particle System --- */
-  const PINE_COUNT = 8200;
-  const pinePos = new Float32Array(PINE_COUNT * 3);
-  const pineTreePos = new Float32Array(PINE_COUNT * 3);
-  const pineGalaxyPos = new Float32Array(PINE_COUNT * 3);
-  const pineColors = new Float32Array(PINE_COUNT * 3);
-
-  const greenPalette = [
-    new THREE.Color(0x032613),
-    new THREE.Color(0x063b1f),
-    new THREE.Color(0x0a522c),
-    new THREE.Color(0x0e6b3a),
-    new THREE.Color(0x148248),
-    new THREE.Color(0x074223),
-  ];
-
-  for (let i = 0; i < PINE_COUNT; i++) {
-    // Bias slightly toward lower/wider portion for uniform surface density
-    const t = 1 - Math.sqrt(Math.random());
-    const y = TREE_BOTTOM + t * TREE_HEIGHT;
-    const maxR = treeRadiusAt(t);
-    const shellBias = 0.56 + 0.50 * Math.pow(Math.random(), 0.42);
-    const r = maxR * shellBias;
-    const angle = Math.random() * Math.PI * 2;
-    // Organic evergreen bough clusters & subtle downward droop
-    const branchWave = 0.08 * Math.sin(angle * 7 + t * 14);
-    const droop = (-0.18 + branchWave) * (r / TREE_MAX_R);
-
-    const tx = Math.cos(angle) * r;
-    const ty = y + droop;
-    const tz = Math.sin(angle) * r;
-
-    pineTreePos[i * 3] = tx;
-    pineTreePos[i * 3 + 1] = ty;
-    pineTreePos[i * 3 + 2] = tz;
-
-    // Galaxy spiral target (wide luminous starry ring behind/around polaroids)
-    const arm = i % 3;
-    const gDist = 1.6 + Math.pow(Math.random(), 0.78) * 5.8;
-    const gAngle = gDist * 1.05 + (arm * Math.PI * 2) / 3 + (Math.random() - 0.5) * 0.7;
-    const gY = 0.85 + (Math.random() - 0.5) * (2.6 - gDist * 0.16);
-    pineGalaxyPos[i * 3] = Math.cos(gAngle) * gDist;
-    pineGalaxyPos[i * 3 + 1] = gY;
-    pineGalaxyPos[i * 3 + 2] = Math.sin(gAngle) * gDist;
-
-    pinePos[i * 3] = tx;
-    pinePos[i * 3 + 1] = ty;
-    pinePos[i * 3 + 2] = tz;
-
-    // Deeper green inside, rich emerald highlights on outer tips, tiny frost specks
-    const c = greenPalette[Math.floor(Math.random() * greenPalette.length)].clone();
-    if (shellBias > 0.90 && Math.random() > 0.48) c.offsetHSL(0.01, 0.08, 0.09);
-    if (shellBias < 0.70) c.multiplyScalar(0.68);
-    if (Math.random() > 0.96) c.setHex(0xc8f0da);
-    pineColors[i * 3] = c.r;
-    pineColors[i * 3 + 1] = c.g;
-    pineColors[i * 3 + 2] = c.b;
-  }
-
-  const pineGeo = new THREE.BufferGeometry();
-  pineGeo.setAttribute("position", new THREE.BufferAttribute(pinePos, 3));
-  pineGeo.setAttribute("color", new THREE.BufferAttribute(pineColors, 3));
-  const pineMat = new THREE.PointsMaterial({
-    size: 0.34,
-    map: makePineTexture(64),
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.98,
-    depthWrite: false,
-    alphaTest: 0.04,
-  });
-  const pinePoints = new THREE.Points(pineGeo, pineMat);
-  pinePoints.renderOrder = 2;
-  treeGroup.add(pinePoints);
-
-  /* --- Twinkling Fairy Lights --- */
-  const LIGHT_COUNT = 260;
-  const lightPos = new Float32Array(LIGHT_COUNT * 3);
-  const lightTreePos = new Float32Array(LIGHT_COUNT * 3);
-  const lightGalaxyPos = new Float32Array(LIGHT_COUNT * 3);
-  const lightColors = new Float32Array(LIGHT_COUNT * 3);
-  const lightPalette = [0xfff2b2, 0xffd76a, 0xffffff, 0xffcfe0, 0xffe8a3];
-
-  for (let i = 0; i < LIGHT_COUNT; i++) {
-    const t = 1 - Math.sqrt(Math.random() * 0.96 + 0.02);
-    const y = TREE_BOTTOM + t * TREE_HEIGHT;
-    const r = treeRadiusAt(t) * (0.94 + Math.random() * 0.14);
-    const a = Math.random() * Math.PI * 2;
-    lightTreePos[i * 3] = Math.cos(a) * r;
-    lightTreePos[i * 3 + 1] = y;
-    lightTreePos[i * 3 + 2] = Math.sin(a) * r;
-
-    const ga = Math.random() * Math.PI * 2;
-    const gd = 1.2 + Math.random() * 6.0;
-    lightGalaxyPos[i * 3] = Math.cos(ga) * gd;
-    lightGalaxyPos[i * 3 + 1] = 0.95 + (Math.random() - 0.5) * 3.8;
-    lightGalaxyPos[i * 3 + 2] = Math.sin(ga) * gd;
-
-    lightPos[i * 3] = lightTreePos[i * 3];
-    lightPos[i * 3 + 1] = lightTreePos[i * 3 + 1];
-    lightPos[i * 3 + 2] = lightTreePos[i * 3 + 2];
-
-    const c = new THREE.Color(lightPalette[i % lightPalette.length]);
-    lightColors[i * 3] = c.r;
-    lightColors[i * 3 + 1] = c.g;
-    lightColors[i * 3 + 2] = c.b;
-  }
-
-  const lightGeo = new THREE.BufferGeometry();
-  lightGeo.setAttribute("position", new THREE.BufferAttribute(lightPos, 3));
-  lightGeo.setAttribute("color", new THREE.BufferAttribute(lightColors, 3));
-  const lightMat = new THREE.PointsMaterial({
-    size: 0.22,
-    map: makeGlowTexture("rgba(255,255,255,1)", "rgba(255,244,200,0.65)", "rgba(255,244,200,0)", 64),
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.92,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-  const fairyLights = new THREE.Points(lightGeo, lightMat);
-  treeGroup.add(fairyLights);
-
-  /* --- Dual Spiraling Satin Ribbons (Gold & Crimson Red) --- */
-  function createSpiralRibbon(opts) {
-    const {
-      turns,
-      phase,
-      tStart,
-      tEnd,
-      widthBottom,
-      widthTop,
-      rOffset,
-      color,
-      emissive,
-      segments = 240,
-    } = opts;
-    const positions = [];
-    const normals = [];
-    const indices = [];
-
-    for (let i = 0; i <= segments; i++) {
-      const u = i / segments;
-      const t = tStart + (tEnd - tStart) * u;
-      const angle = phase + u * Math.PI * 2 * turns;
-      const r = treeRadiusAt(t) * (1.03 + rOffset) + (1 - u) * 0.14;
-      const y = TREE_BOTTOM + t * TREE_HEIGHT;
-      const w = widthBottom + (widthTop - widthBottom) * u;
-
-      const nx = Math.cos(angle);
-      const nz = Math.sin(angle);
-      const cx = nx * r;
-      const cz = nz * r;
-
-      // Tilt ribbon slightly along cone slope
-      const tilt = 0.28;
-      positions.push(cx + nx * w * tilt, y - w * 0.5, cz + nz * w * tilt);
-      positions.push(cx - nx * w * tilt, y + w * 0.5, cz - nz * w * tilt);
-
-      normals.push(nx, 0.3, nz);
-      normals.push(nx, 0.3, nz);
-
-      if (i < segments) {
-        const a = i * 2;
-        indices.push(a, a + 1, a + 2);
-        indices.push(a + 1, a + 3, a + 2);
+      for (let j = 0; j < frondCount; j++) {
+        const u = frondCount === 1 ? 0 : (j / (frondCount - 1)) * 2 - 1;
+        const droop = Math.abs(u) * Math.abs(u) * (22 + t * 28);
+        fronds.push({
+          t,
+          u,
+          fx: cx + u * rSpan + (rand() - 0.5) * 18 * (0.3 + t),
+          fy: yBase + droop + (rand() - 0.5) * 13,
+          frondLen: 26 + t * 42 + rand() * 14,
+          dirAngle: Math.PI * 0.5 + u * 0.76 + (rand() - 0.5) * 0.16,
+        });
       }
     }
 
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-    geo.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
-    geo.setIndex(indices);
-    geo.computeVertexNormals();
+    // Pass 1: Soft deep forest depth cushions
+    for (const f of fronds) {
+      const cush = g.createRadialGradient(f.fx, f.fy, 2, f.fx, f.fy, f.frondLen * 0.72);
+      cush.addColorStop(0, "rgba(4, 38, 22, 0.88)");
+      cush.addColorStop(0.65, "rgba(9, 64, 38, 0.45)");
+      cush.addColorStop(1, "rgba(9, 64, 38, 0)");
+      g.fillStyle = cush;
+      g.beginPath();
+      g.arc(f.fx, f.fy, f.frondLen * 0.72, 0, Math.PI * 2);
+      g.fill();
+    }
 
-    const mat = new THREE.MeshPhongMaterial({
-      color,
-      emissive,
-      emissiveIntensity: 0.2,
-      specular: color === 0xb8122d ? 0x9e3b4c : 0xd4b472,
-      shininess: 36,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.96,
-    });
-    return new THREE.Mesh(geo, mat);
+    // Pass 2: Crisp layered botanical pine needles & warm embedded fairy bokeh
+    g.lineCap = "round";
+    for (const f of fronds) {
+      const needles = 26;
+      const edgeBright = Math.abs(f.u);
+      for (let k = 0; k < needles; k++) {
+        const spread = ((k / (needles - 1)) - 0.5) * 1.52;
+        const na = f.dirAngle + spread + (rand() - 0.5) * 0.08;
+        const nLen = f.frondLen * (0.55 + 0.52 * rand()) * (1 - Math.abs(spread) * 0.18);
+        const nx = f.fx + Math.cos(na) * nLen;
+        const ny = f.fy + Math.sin(na) * nLen;
+
+        const shadePick = rand();
+        let stroke;
+        if (shadePick < 0.22) stroke = "#052e1b";
+        else if (shadePick < 0.50) stroke = "#0c5433";
+        else if (shadePick < 0.77) stroke = edgeBright > 0.5 ? "#1f8c5b" : "#157348";
+        else if (shadePick < 0.92) stroke = "#42b07d";
+        else stroke = "rgba(224, 249, 236, 0.72)";
+
+        g.strokeStyle = stroke;
+        g.lineWidth = 1.35 + rand() * 1.15;
+        g.beginPath();
+        g.moveTo(f.fx, f.fy);
+        g.lineTo(nx, ny);
+        g.stroke();
+      }
+
+      if (rand() > 0.86 && f.t > 0.08) {
+        const lx = f.fx + (rand() - 0.5) * 16;
+        const ly = f.fy + (rand() - 0.5) * 12;
+        const lr = 12 + rand() * 16;
+        const lg = g.createRadialGradient(lx, ly, 0, lx, ly, lr);
+        lg.addColorStop(0, "rgba(255, 250, 215, 0.92)");
+        lg.addColorStop(0.32, "rgba(255, 218, 118, 0.44)");
+        lg.addColorStop(1, "rgba(255, 200, 90, 0)");
+        g.fillStyle = lg;
+        g.beginPath();
+        g.arc(lx, ly, lr, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+    return c;
   }
 
-  const goldRibbon = createSpiralRibbon({
-    turns: 5.2,
-    phase: -0.5,
-    tStart: 0.05,
-    tEnd: 0.88,
-    widthBottom: 0.16,
-    widthTop: 0.05,
-    rOffset: 0.06,
-    color: 0xe6be63,
-    emissive: 0x6e4b08,
-  });
-  const redRibbon = createSpiralRibbon({
-    turns: 4.3,
-    phase: 2.35,
-    tStart: 0.09,
-    tEnd: 0.91,
-    widthBottom: 0.12,
-    widthTop: 0.04,
-    rOffset: 0.095,
-    color: 0xb8122d,
-    emissive: 0x4a030f,
-  });
-  treeGroup.add(goldRibbon, redRibbon);
+  function bakePineTuftSprite() {
+    const s = 96;
+    const c = document.createElement("canvas");
+    c.width = c.height = s;
+    const g = c.getContext("2d");
+    const cx = s / 2, cy = s / 2;
+    const bg = g.createRadialGradient(cx, cy, 2, cx, cy, s * 0.42);
+    bg.addColorStop(0, "rgba(10, 66, 40, 0.65)");
+    bg.addColorStop(1, "rgba(10, 66, 40, 0)");
+    g.fillStyle = bg;
+    g.beginPath();
+    g.arc(cx, cy, s * 0.42, 0, Math.PI * 2);
+    g.fill();
 
-  /* --- Top Glowing 3D Golden Star --- */
-  function createStarMesh(outerR, innerR, depth) {
-    const shape = new THREE.Shape();
+    g.lineCap = "round";
+    for (let i = 0; i < 20; i++) {
+      const a = Math.PI * 0.5 + ((i / 19) - 0.5) * 1.7;
+      const len = s * (0.24 + (i % 3) * 0.07);
+      g.strokeStyle = i % 5 === 0 ? "rgba(215, 246, 230, 0.65)" : i % 2 === 0 ? "#24915f" : "#0e5e39";
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(cx, cy - 6);
+      g.lineTo(cx + Math.cos(a) * len, cy - 6 + Math.sin(a) * len);
+      g.stroke();
+    }
+    return c;
+  }
+
+  function bakeBaubleSprite(cHighlight, cMid, cDark, cRim) {
+    const s = 96;
+    const c = document.createElement("canvas");
+    c.width = c.height = s;
+    const g = c.getContext("2d");
+    const cx = s / 2, cy = s / 2 + 3, r = s * 0.36;
+
+    // Soft ambient shadow
+    const sh = g.createRadialGradient(cx + 3, cy + 5, r * 0.3, cx + 3, cy + 5, r * 1.25);
+    sh.addColorStop(0, "rgba(20, 10, 15, 0.32)");
+    sh.addColorStop(1, "rgba(20, 10, 15, 0)");
+    g.fillStyle = sh;
+    g.beginPath();
+    g.arc(cx + 3, cy + 5, r * 1.25, 0, Math.PI * 2);
+    g.fill();
+
+    // Gold cap & loop
+    g.strokeStyle = "#e7c16a";
+    g.lineWidth = 2.2;
+    g.beginPath();
+    g.arc(cx, cy - r - 5, 4.5, 0, Math.PI * 2);
+    g.stroke();
+    g.fillStyle = "#dfb353";
+    g.fillRect(cx - 5.5, cy - r - 3, 11, 6);
+
+    // Glossy sphere body
+    const grad = g.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.08, cx, cy, r);
+    grad.addColorStop(0, cHighlight);
+    grad.addColorStop(0.45, cMid);
+    grad.addColorStop(0.88, cDark);
+    grad.addColorStop(1, cRim);
+    g.fillStyle = grad;
+    g.beginPath();
+    g.arc(cx, cy, r, 0, Math.PI * 2);
+    g.fill();
+
+    // Specular reflection glint
+    g.fillStyle = "rgba(255, 255, 255, 0.72)";
+    g.beginPath();
+    g.ellipse(cx - r * 0.34, cy - r * 0.36, r * 0.22, r * 0.13, -0.55, 0, Math.PI * 2);
+    g.fill();
+
+    return c;
+  }
+
+  function bakeCandyCaneSprite() {
+    const w = 84, h = 116;
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const g = c.getContext("2d");
+
+    g.save();
+    g.lineCap = "round";
+    g.lineJoin = "round";
+
+    const path = new Path2D();
+    path.moveTo(26, 40);
+    path.arc(42, 40, 16, Math.PI, 0, false);
+    path.lineTo(58, 96);
+
+    // Soft drop shadow
+    g.save();
+    g.translate(2, 4);
+    g.strokeStyle = "rgba(40, 10, 20, 0.24)";
+    g.lineWidth = 13;
+    g.stroke(path);
+    g.restore();
+
+    // Base warm ivory cane
+    g.strokeStyle = "#fff8eb";
+    g.lineWidth = 12;
+    g.stroke(path);
+
+    // Clip to cane tube and paint crisp red diagonal stripes
+    g.globalCompositeOperation = "source-atop";
+    g.fillStyle = "#cc1b36";
+    for (let y = -20; y < 130; y += 18) {
+      g.beginPath();
+      g.moveTo(0, y);
+      g.lineTo(w, y + 22);
+      g.lineTo(w, y + 31);
+      g.lineTo(0, y + 9);
+      g.closePath();
+      g.fill();
+    }
+
+    // Glossy cylindrical highlight along cane
+    g.globalCompositeOperation = "source-over";
+    g.strokeStyle = "rgba(255, 255, 255, 0.45)";
+    g.lineWidth = 3.2;
+    g.stroke(path);
+    g.restore();
+    return c;
+  }
+
+  function drawFacetedStar(g, cx, cy, outerR, innerR, rot = 0) {
+    const pts = [];
     for (let i = 0; i < 10; i++) {
       const r = i % 2 === 0 ? outerR : innerR;
-      const a = (i / 10) * Math.PI * 2 + Math.PI / 2;
-      const x = Math.cos(a) * r;
-      const y = Math.sin(a) * r;
-      if (i === 0) shape.moveTo(x, y);
-      else shape.lineTo(x, y);
+      const a = rot - Math.PI / 2 + (i * Math.PI) / 5;
+      pts.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r });
     }
-    shape.closePath();
-    const geo = new THREE.ExtrudeGeometry(shape, {
-      depth,
-      bevelEnabled: true,
-      bevelThickness: depth * 0.55,
-      bevelSize: depth * 0.45,
-      bevelSegments: 2,
-    });
-    geo.center();
-    const mat = new THREE.MeshPhongMaterial({
-      color: 0xffd966,
-      emissive: 0xc4820e,
-      emissiveIntensity: 0.35,
-      specular: 0xffffff,
-      shininess: 110,
-    });
-    return new THREE.Mesh(geo, mat);
+    for (let i = 0; i < 10; i++) {
+      const p1 = pts[i];
+      const p2 = pts[(i + 1) % 10];
+      g.beginPath();
+      g.moveTo(cx, cy);
+      g.lineTo(p1.x, p1.y);
+      g.lineTo(p2.x, p2.y);
+      g.closePath();
+      if (i % 2 === 0) {
+        g.fillStyle = i === 0 || i === 8 ? "#fff3b8" : "#f5cb64";
+      } else {
+        g.fillStyle = i === 3 || i === 5 ? "#b57918" : "#d69a2c";
+      }
+      g.fill();
+    }
+    // Crisp warm gold rim
+    g.beginPath();
+    pts.forEach((p, idx) => (idx === 0 ? g.moveTo(p.x, p.y) : g.lineTo(p.x, p.y)));
+    g.closePath();
+    g.strokeStyle = "rgba(255, 248, 214, 0.72)";
+    g.lineWidth = Math.max(0.8, outerR * 0.035);
+    g.stroke();
   }
 
-  const starGroup = new THREE.Group();
-  starGroup.position.set(0, TREE_TOP + 0.18, 0);
-  const topStar = createStarMesh(0.42, 0.19, 0.1);
-  starGroup.add(topStar);
-
-  const starHalo = new THREE.Sprite(
-    new THREE.SpriteMaterial({
-      map: makeGlowTexture("rgba(255,244,180,0.72)", "rgba(255,212,102,0.22)", "rgba(255,212,102,0)", 128),
-      transparent: true,
-      depthWrite: false,
-    })
-  );
-  starHalo.scale.set(2.1, 2.1, 1);
-  starGroup.add(starHalo);
-  treeGroup.add(starGroup);
-
-  /* --- Glossy 3D Christmas Ornaments --- */
-  const ornaments = [];
-  const ornamentGeo = new THREE.SphereGeometry(1, 20, 16);
-  const ornamentDefs = [
-    { color: 0xb8102c, emissive: 0x3b030c, specular: 0xffd0d8, shininess: 110 }, // ruby red
-    { color: 0xfbf4e6, emissive: 0x3d342b, specular: 0xffffff, shininess: 95 },  // pearl white
-    { color: 0xe6b84c, emissive: 0x5c3c06, specular: 0xfff5d6, shininess: 120 }, // champagne gold
-    { color: 0x168a72, emissive: 0x052b23, specular: 0xb8fff0, shininess: 100 }, // mint teal
-  ];
-  const ornamentMats = ornamentDefs.map((d) => new THREE.MeshPhongMaterial(d));
-
-  for (let i = 0; i < 38; i++) {
-    const t = 0.05 + (i / 38) * 0.80;
-    const angle = i * 2.39996 + 0.9; // golden angle
-    const r = treeRadiusAt(t) * (0.98 + (i % 3) * 0.035);
-    const y = TREE_BOTTOM + t * TREE_HEIGHT;
-    const radius = (0.085 + (i % 4) * 0.024) * (1.12 - t * 0.38);
-    const matIdx = i % 7 === 0 ? 3 : i % 3;
-    const mesh = new THREE.Mesh(ornamentGeo, ornamentMats[matIdx]);
-    mesh.scale.setScalar(radius);
-
-    const treeP = new THREE.Vector3(Math.cos(angle) * r, y, Math.sin(angle) * r);
-    const ga = Math.random() * Math.PI * 2;
-    const gd = 2.0 + Math.random() * 4.5;
-    const galP = new THREE.Vector3(Math.cos(ga) * gd, 0.9 + (Math.random() - 0.5) * 3.0, Math.sin(ga) * gd);
-
-    mesh.position.copy(treeP);
-    mesh.userData = { treeP, galP, baseScale: radius, phase: Math.random() * Math.PI * 2 };
-    treeGroup.add(mesh);
-    ornaments.push(mesh);
+  function bakeMiniStarSprite() {
+    const s = 80;
+    const c = document.createElement("canvas");
+    c.width = c.height = s;
+    const g = c.getContext("2d");
+    const halo = g.createRadialGradient(s / 2, s / 2, 1, s / 2, s / 2, s * 0.46);
+    halo.addColorStop(0, "rgba(255, 236, 160, 0.55)");
+    halo.addColorStop(1, "rgba(255, 220, 120, 0)");
+    g.fillStyle = halo;
+    g.beginPath();
+    g.arc(s / 2, s / 2, s * 0.46, 0, Math.PI * 2);
+    g.fill();
+    drawFacetedStar(g, s / 2, s / 2, s * 0.30, s * 0.135, 0);
+    return c;
   }
 
-  /* --- Wrapped Gift Boxes around the Tree Base --- */
-  const giftsGroup = new THREE.Group();
-  function createGiftBox(w, h, d, boxColor, ribbonColor) {
-    const g = new THREE.Group();
-    const boxMat = new THREE.MeshPhongMaterial({ color: boxColor, specular: 0x444444, shininess: 35 });
-    const ribMat = new THREE.MeshPhongMaterial({ color: ribbonColor, specular: 0xfff0cc, shininess: 90 });
-    const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), boxMat);
-    g.add(box);
-    const rib1 = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, h + 0.025, w * 0.22), ribMat);
-    const rib2 = new THREE.Mesh(new THREE.BoxGeometry(w * 0.22, h + 0.025, d + 0.02), ribMat);
-    g.add(rib1, rib2);
-    // Cute ribbon bow loops
-    const bowGeo = new THREE.TorusGeometry(w * 0.14, w * 0.04, 8, 16);
-    const bow1 = new THREE.Mesh(bowGeo, ribMat);
-    bow1.position.set(-w * 0.11, h * 0.52, 0);
-    bow1.rotation.set(0.3, 0.4, 0.5);
-    const bow2 = new THREE.Mesh(bowGeo, ribMat);
-    bow2.position.set(w * 0.11, h * 0.52, 0);
-    bow2.rotation.set(0.3, -0.4, -0.5);
-    g.add(bow1, bow2);
-    return g;
+  const treeSprite = bakeBotanicalTree();
+  const tuftSprite = bakePineTuftSprite();
+  const baubleSprites = {
+    red: bakeBaubleSprite("#ff9aa8", "#cc1630", "#6e0615", "#9e1428"),
+    gold: bakeBaubleSprite("#fff9d9", "#e5b84f", "#8a5e10", "#b88422"),
+    teal: bakeBaubleSprite("#a8f7e6", "#188f78", "#063d32", "#116655"),
+    pearl: bakeBaubleSprite("#ffffff", "#efe5d6", "#a69784", "#cfc3b2"),
+  };
+  const candySprite = bakeCandyCaneSprite();
+  const miniStarSprite = bakeMiniStarSprite();
+
+  /* =========================================================================
+   * 4. Pre-Baked Crisp Polaroid Sprites + Live High-Res Photo Loading
+   * ======================================================================= */
+  // Progressive multi-step downsampling so small Polaroids on the tree are razor-sharp
+  function drawCrispCoverImage(targetCtx, img, dx, dy, dw, dh, focusY) {
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return;
+
+    const scale = Math.max(dw / iw, dh / ih);
+    const sw = dw / scale;
+    const sh = dh / scale;
+    const sx = (iw - sw) * 0.5;
+    const sy = Math.max(0, Math.min(ih - sh, (ih - sh) * focusY));
+
+    // Step-down halving if source crop is > 2.2x target size
+    if (sw > dw * 2.2) {
+      let curW = Math.round(sw);
+      let curH = Math.round(sh);
+      let tmp = document.createElement("canvas");
+      tmp.width = curW;
+      tmp.height = curH;
+      let tctx = tmp.getContext("2d");
+      tctx.imageSmoothingEnabled = true;
+      tctx.imageSmoothingQuality = "high";
+      tctx.drawImage(img, sx, sy, sw, sh, 0, 0, curW, curH);
+
+      while (curW * 0.5 > dw * 1.15) {
+        const nextW = Math.max(Math.round(dw), Math.round(curW * 0.5));
+        const nextH = Math.max(Math.round(dh), Math.round(curH * 0.5));
+        const nextC = document.createElement("canvas");
+        nextC.width = nextW;
+        nextC.height = nextH;
+        const nctx = nextC.getContext("2d");
+        nctx.imageSmoothingEnabled = true;
+        nctx.imageSmoothingQuality = "high";
+        nctx.drawImage(tmp, 0, 0, curW, curH, 0, 0, nextW, nextH);
+        tmp = nextC;
+        curW = nextW;
+        curH = nextH;
+      }
+      targetCtx.drawImage(tmp, 0, 0, curW, curH, dx, dy, dw, dh);
+    } else {
+      targetCtx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    }
   }
 
-  const giftSpecs = [
-    { angle: -0.98, r: 2.15, w: 0.56, h: 0.50, d: 0.52, c: 0xd9a85b, rc: 0xfff3d4 },
-    { angle: -1.35, r: 2.38, w: 0.42, h: 0.38, d: 0.40, c: 0xe6be78, rc: 0xc91b3c },
-    { angle: -0.42, r: 2.05, w: 0.40, h: 0.34, d: 0.38, c: 0x0e6b43, rc: 0xf5d68a },
-    { angle: 0.18, r: 2.12, w: 0.48, h: 0.42, d: 0.44, c: 0xbd1e3b, rc: 0xfff0d4 },
-    { angle: 0.85, r: 2.22, w: 0.60, h: 0.54, d: 0.54, c: 0x0d7247, rc: 0xf5d68a },
-    { angle: 1.38, r: 2.16, w: 0.38, h: 0.36, d: 0.36, c: 0xc41e3a, rc: 0xf5d68a },
-    { angle: 2.15, r: 2.08, w: 0.50, h: 0.44, d: 0.46, c: 0xd9a85b, rc: 0xc41e3a },
-    { angle: 2.95, r: 2.18, w: 0.54, h: 0.48, d: 0.50, c: 0x0f6e45, rc: 0xfff0d4 },
-    { angle: -2.25, r: 2.14, w: 0.46, h: 0.40, d: 0.42, c: 0xc41e3a, rc: 0xf5d68a },
-  ];
-  giftSpecs.forEach((gs) => {
-    const box = createGiftBox(gs.w, gs.h, gs.d, gs.c, gs.rc);
-    box.position.set(Math.sin(gs.angle) * gs.r, TREE_BOTTOM - 0.14 + gs.h * 0.5, Math.cos(gs.angle) * gs.r);
-    box.rotation.y = gs.angle * 0.7;
-    giftsGroup.add(box);
-  });
-  // A few tiny loose baubles resting on the snow near the gifts
-  [
-    { x: 1.12, z: 1.75, r: 0.12, m: 0 },
-    { x: 1.30, z: 1.62, r: 0.08, m: 0 },
-    { x: 0.62, z: 1.88, r: 0.085, m: 3 },
-  ].forEach((b) => {
-    const m = new THREE.Mesh(ornamentGeo, ornamentMats[b.m]);
-    m.scale.setScalar(b.r);
-    m.position.set(b.x, TREE_BOTTOM - 0.14 + b.r, b.z);
-    giftsGroup.add(m);
-  });
-  treeGroup.add(giftsGroup);
-
-  /* --- 14 3D Polaroid Photo Frames --- */
-  const polaroids = [];
-  const polaroidClickables = [];
-
-  function renderPolaroidTexture(img, caption, focusY = 0.28) {
-    const cw = 360, ch = 448;
+  function buildPolaroidCardSprite(photo) {
+    const cw = 420;
+    const ch = 536;
     const c = document.createElement("canvas");
     c.width = cw;
     c.height = ch;
-    const ctx = c.getContext("2d");
+    const g = c.getContext("2d");
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = "high";
 
-    // Warm Instax paper background
-    ctx.fillStyle = "#fffdfb";
-    ctx.fillRect(0, 0, cw, ch);
+    // Warm cream-ivory Instax paper
+    g.fillStyle = "#fff7e2";
+    g.fillRect(0, 0, cw, ch);
 
-    // Subtle paper edge highlight
-    ctx.strokeStyle = "rgba(180, 150, 160, 0.28)";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(2, 2, cw - 4, ch - 4);
-
-    // Photo area
-    const pad = 20;
+    const pad = 22;
     const pw = cw - pad * 2;
-    const ph = 342;
+    const ph = 426;
 
-    if (img) {
-      const iw = img.naturalWidth || img.width;
-      const ih = img.naturalHeight || img.height;
+    if (photo.img && photo.loaded) {
+      drawCrispCoverImage(g, photo.img, pad, pad, pw, ph, photo.focusY);
+    } else {
+      const pg = g.createLinearGradient(0, pad, 0, pad + ph);
+      pg.addColorStop(0, "#f7d5e3");
+      pg.addColorStop(1, "#ecc0d2");
+      g.fillStyle = pg;
+      g.fillRect(pad, pad, pw, ph);
+    }
+
+    // Subtle inner photo border
+    g.strokeStyle = "rgba(95, 58, 42, 0.14)";
+    g.lineWidth = 2;
+    g.strokeRect(pad, pad, pw, ph);
+
+    // Outer paper rim
+    g.strokeStyle = "rgba(165, 128, 104, 0.25)";
+    g.lineWidth = 2;
+    g.strokeRect(1, 1, cw - 2, ch - 2);
+
+    // Italic Georgia caption on bottom chin
+    g.fillStyle = "#7a533e";
+    g.font = "italic 23px Georgia, 'Times New Roman', serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(photo.title, cw * 0.5, pad + ph + (ch - pad - ph) * 0.52);
+
+    return c;
+  }
+
+  // Load all 14 images WITHOUT crossOrigin so file:// local double-click AND https:// both work 100%!
+  PHOTOS.forEach((p) => {
+    p.loaded = false;
+    p.cardSprite = buildPolaroidCardSprite(p);
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      p.img = img;
+      p.loaded = true;
+      p.cardSprite = buildPolaroidCardSprite(p);
+    };
+    img.src = p.src;
+  });
+
+  /* =========================================================================
+   * 5. 3D Scene Layout: Tree Geometry, Ornaments, Gifts, Ribbons & 14 Polaroids
+   *    Normalized space: tree apex y = -0.54, tree base y = +0.44, max radius = 0.39
+   * ======================================================================= */
+  const Y_APEX = -0.53;
+  const Y_BASE = 0.43;
+  const TREE_H = Y_BASE - Y_APEX;
+  const R_MAX = 0.385;
+
+  function coneRadius(t) {
+    // t = 0 at apex, 1 at base
+    return 0.014 + Math.pow(Math.max(0, t), 0.94) * R_MAX;
+  }
+
+  // 1) Live 3D parallax pine tufts & twinkling lights
+  const liveTufts = [];
+  for (let i = 0; i < 86; i++) {
+    const t = 0.08 + Math.pow(i / 86, 0.85) * 0.90;
+    const theta = i * 2.39996;
+    liveTufts.push({
+      t,
+      theta,
+      rMul: 0.90 + (i % 4) * 0.04,
+      size: 0.055 + t * 0.045,
+      nebR: 0.25 + (i / 86) * 0.55,
+      nebY: (rand() - 0.5) * 0.72,
+    });
+  }
+
+  const fairyOrbs = [];
+  for (let i = 0; i < 92; i++) {
+    const t = 0.05 + Math.pow(rand(), 0.82) * 0.93;
+    fairyOrbs.push({
+      t,
+      theta: rand() * Math.PI * 2,
+      rMul: 0.72 + rand() * 0.30,
+      phase: rand() * Math.PI * 2,
+      speed: 1.8 + rand() * 2.6,
+      size: 0.012 + rand() * 0.016,
+      nebR: 0.22 + rand() * 0.72,
+      nebY: (rand() - 0.5) * 0.82,
+    });
+  }
+
+  // 2) Ornaments (baubles, candy canes, mini stars)
+  const baubles = [];
+  const colorKeys = ["red", "gold", "teal", "pearl"];
+  for (let i = 0; i < 38; i++) {
+    const t = 0.09 + (i / 38) * 0.86;
+    const theta = i * 2.39996 + 0.5;
+    const nebAngle = (i / 38) * Math.PI * 2 + (i % 3) * 0.2;
+    baubles.push({
+      kind: "bauble",
+      sprite: baubleSprites[colorKeys[i % 4]],
+      t,
+      theta,
+      rMul: 0.96 + (i % 3) * 0.04,
+      size: 0.036 + (i % 4) * 0.008 + t * 0.010,
+      nebR: 0.48 + (i % 5) * 0.085,
+      nebY: Math.sin(nebAngle * 1.7 + i) * 0.38 - 0.04,
+      nebTheta: nebAngle,
+      delay: (i % 8) * 0.03,
+    });
+  }
+
+  for (let i = 0; i < 9; i++) {
+    const t = 0.22 + (i / 9) * 0.70;
+    const theta = i * 2.15 + 1.1;
+    baubles.push({
+      kind: "candy",
+      sprite: candySprite,
+      t,
+      theta,
+      rMul: 1.02,
+      size: 0.058 + (i % 2) * 0.008,
+      tilt: (i % 2 === 0 ? 1 : -1) * (0.22 + (i % 3) * 0.08),
+      nebR: 0.56 + (i % 3) * 0.09,
+      nebY: ((i / 8) - 0.5) * 0.68,
+      nebTheta: (i / 9) * Math.PI * 2 + 0.4,
+      delay: 0.06 + (i % 5) * 0.03,
+    });
+  }
+
+  for (let i = 0; i < 14; i++) {
+    const t = 0.12 + (i / 14) * 0.80;
+    const theta = i * 2.4 + 2.0;
+    baubles.push({
+      kind: "star",
+      sprite: miniStarSprite,
+      t,
+      theta,
+      rMul: 1.04,
+      size: 0.042 + (i % 3) * 0.008,
+      nebR: 0.42 + (i % 4) * 0.11,
+      nebY: Math.cos(i * 1.3) * 0.42 - 0.05,
+      nebTheta: (i / 14) * Math.PI * 2 + 0.8,
+      delay: (i % 6) * 0.025,
+    });
+  }
+
+  // 3) 7 Wrapped 3D Gift Boxes around the base (positioned prominently around the front snowy skirt)
+  const GIFTS = [
+    { theta: -1.08, r: 0.44, w: 0.080, h: 0.070, box: ["#f2cb7c", "#d9a448", "#b37e24"], rib: "#fff4d8", nebR: 0.54, nebY: 0.24, tilt: -0.16 },
+    { theta: -0.74, r: 0.42, w: 0.100, h: 0.092, box: ["#f0c675", "#d49c3d", "#a8731c"], rib: "#fff5dc", nebR: 0.48, nebY: 0.31, tilt: 0.12 },
+    { theta: -0.24, r: 0.41, w: 0.066, h: 0.060, box: ["#1b8a57", "#0f6b40", "#084a2a"], rib: "#f5d380", nebR: 0.44, nebY: 0.36, tilt: -0.10 },
+    { theta: 0.22, r: 0.42, w: 0.082, h: 0.074, box: ["#d6243e", "#ab1228", "#7a0919"], rib: "#f7dc94", nebR: 0.49, nebY: 0.34, tilt: 0.14 },
+    { theta: 0.74, r: 0.43, w: 0.102, h: 0.094, box: ["#198553", "#0d663c", "#074527"], rib: "#f5d484", nebR: 0.52, nebY: 0.26, tilt: -0.20 },
+    { theta: 1.12, r: 0.45, w: 0.072, h: 0.066, box: ["#d4223c", "#a61026", "#750818"], rib: "#f7dc94", nebR: 0.56, nebY: 0.18, tilt: 0.18 },
+    { theta: 2.95, r: 0.42, w: 0.088, h: 0.080, box: ["#f0c675", "#d49c3d", "#a8731c"], rib: "#c91a36", nebR: 0.52, nebY: -0.22, tilt: -0.14 },
+  ];
+
+  // 4) All 14 Polaroid Slots:
+  //    First 8 form the iconic staggered left/right cascade on the front hemisphere;
+  //    Next 6 grace the sides & back hemisphere and rotate smoothly to the front;
+  //    In Nebula mode ("展开星河"), ALL 14 blossom into a balanced two-ring elliptical halo!
+  const TREE_SLOTS = [
+    { t: 0.24, theta: -0.46, tilt: -0.04 }, // 1 upper-left
+    { t: 0.30, theta: 0.46, tilt: 0.09 },   // 2 upper-right
+    { t: 0.43, theta: -0.62, tilt: -0.05 }, // 3 mid-upper-left
+    { t: 0.50, theta: 0.58, tilt: 0.08 },   // 4 mid-upper-right
+    { t: 0.61, theta: -0.70, tilt: 0.06 },  // 5 mid-lower-left
+    { t: 0.69, theta: 0.62, tilt: -0.04 },  // 6 mid-lower-right
+    { t: 0.80, theta: -0.66, tilt: -0.09 }, // 7 lower-left
+    { t: 0.86, theta: 0.52, tilt: 0.03 },   // 8 lower-right
+    // Back & side 6 slots (evenly distributed around back hemisphere)
+    { t: 0.28, theta: 2.32, tilt: -0.06 },  // 9
+    { t: 0.38, theta: -2.28, tilt: 0.07 },  // 10
+    { t: 0.52, theta: 3.10, tilt: -0.05 },  // 11
+    { t: 0.63, theta: 2.08, tilt: 0.06 },   // 12
+    { t: 0.74, theta: -2.06, tilt: -0.07 }, // 13
+    { t: 0.84, theta: 2.98, tilt: 0.05 },   // 14
+  ];
+
+  // Nebula 14-card 2-tier elliptical constellation (normalized -1..1 so it fits 100% inside both portrait & landscape screens!)
+  const NEBULA_SLOTS = [];
+  for (let i = 0; i < 14; i++) {
+    if (i < 9) {
+      const screenAngle = (i / 9) * Math.PI * 2 - Math.PI * 0.5;
+      NEBULA_SLOTS.push({
+        ux: Math.cos(screenAngle) * 0.92,
+        uy: Math.sin(screenAngle) * 0.88 - 0.02,
+        nz: 0.34,
+        tilt: ((i % 3) - 1) * 0.075,
+        scale: 0.96,
+      });
+    } else {
+      const k = i - 9;
+      const screenAngle = (k / 5) * Math.PI * 2 - Math.PI * 0.28;
+      NEBULA_SLOTS.push({
+        ux: Math.cos(screenAngle) * 0.46,
+        uy: Math.sin(screenAngle) * 0.45 - 0.01,
+        nz: 0.44,
+        tilt: (k % 2 === 0 ? 1 : -1) * 0.055,
+        scale: 0.90,
+      });
+    }
+  }
+
+  const polaroidCards = PHOTOS.map((photo, idx) => ({
+    idx,
+    photo,
+    treeSlot: TREE_SLOTS[idx],
+    nebSlot: NEBULA_SLOTS[idx],
+    hitBox: { x: 0, y: 0, w: 0, h: 0, z: 0, tilt: 0 },
+    lastScreen: { x: 0, y: 0, w: 80, h: 100, tilt: 0 },
+  }));
+
+  // 5) Drifting Snowflakes & Soft Bokeh Dust
+  const snowflakes = [];
+  for (let i = 0; i < 72; i++) {
+    snowflakes.push({
+      x: Math.random(),
+      y: Math.random(),
+      r: i < 18 ? 6 + Math.random() * 10 : 1.5 + Math.random() * 3.2,
+      crystal: i < 18,
+      vy: 0.025 + Math.random() * 0.048,
+      vx: (Math.random() - 0.5) * 0.018,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.9,
+      alpha: i < 18 ? 0.34 + Math.random() * 0.42 : 0.30 + Math.random() * 0.55,
+    });
+  }
+
+  /* =========================================================================
+   * 6. Super-Sampled High-DPI Resize Handling
+   * ======================================================================= */
+  function resize() {
+    const rect = stageEl.getBoundingClientRect();
+    viewW = Math.max(300, rect.width);
+    viewH = Math.max(320, rect.height);
+    // Super-sample at >= 2.25x even on 1x desktop monitors for print-sharp edges & text!
+    dpr = Math.max(2.25, Math.min(window.devicePixelRatio || 1, 3));
+    canvas.width = Math.round(viewW * dpr);
+    canvas.height = Math.round(viewH * dpr);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  /* =========================================================================
+   * 7. Vector Drawing Helpers (3D Ribbons, 3D Gifts, Snowflakes, Postcards)
+   * ======================================================================= */
+  function drawCrystalSnowflake(g, x, y, r, rot, alpha) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(rot);
+    g.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+    g.lineWidth = Math.max(1.1, r * 0.13);
+    g.lineCap = "round";
+    for (let i = 0; i < 6; i++) {
+      g.rotate(Math.PI / 3);
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(0, -r);
+      g.moveTo(0, -r * 0.56);
+      g.lineTo(-r * 0.26, -r * 0.78);
+      g.moveTo(0, -r * 0.56);
+      g.lineTo(r * 0.26, -r * 0.78);
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  function draw3DGiftBox(g, cx, cy, w, h, colors, ribColor, rotAngle, tilt) {
+    g.save();
+    g.translate(cx, cy);
+    g.rotate(tilt);
+
+    // Warm golden reflection pool on snow floor
+    const glow = g.createRadialGradient(0, h * 0.55, 2, 0, h * 0.55, w * 0.95);
+    glow.addColorStop(0, "rgba(255, 224, 150, 0.42)");
+    glow.addColorStop(0.5, "rgba(160, 60, 95, 0.14)");
+    glow.addColorStop(1, "rgba(255, 224, 150, 0)");
+    g.fillStyle = glow;
+    g.beginPath();
+    g.ellipse(0, h * 0.56, w * 0.92, h * 0.26, 0, 0, Math.PI * 2);
+    g.fill();
+
+    // Subtle 3D left/right face split shift from rotation
+    const split = Math.max(-0.26, Math.min(0.26, Math.sin(rotAngle) * 0.18));
+    const hw = w * 0.5;
+    const hh = h * 0.5;
+    const midX = split * w;
+    const skewY = h * 0.09;
+
+    // Left face
+    g.fillStyle = colors[1];
+    g.beginPath();
+    g.moveTo(-hw, -hh + skewY * 0.3);
+    g.lineTo(midX, -hh + skewY);
+    g.lineTo(midX, hh + skewY * 0.8);
+    g.lineTo(-hw, hh - skewY * 0.2);
+    g.closePath();
+    g.fill();
+
+    // Right face
+    g.fillStyle = colors[2];
+    g.beginPath();
+    g.moveTo(midX, -hh + skewY);
+    g.lineTo(hw, -hh + skewY * 0.3);
+    g.lineTo(hw, hh - skewY * 0.2);
+    g.lineTo(midX, hh + skewY * 0.8);
+    g.closePath();
+    g.fill();
+
+    // Top diamond lid surface
+    const lidW = hw * 1.05;
+    const lidTopY = -hh - skewY * 0.75;
+    g.fillStyle = colors[0];
+    g.beginPath();
+    g.moveTo(0, lidTopY);
+    g.lineTo(lidW, -hh + skewY * 0.22);
+    g.lineTo(midX, -hh + skewY * 1.05);
+    g.lineTo(-lidW, -hh + skewY * 0.22);
+    g.closePath();
+    g.fill();
+
+    // Vertical satin ribbons on left & right faces
+    const rw = Math.max(3, w * 0.15);
+    g.fillStyle = ribColor;
+    const lx = (-hw + midX) * 0.5;
+    g.fillRect(lx - rw * 0.5, -hh + skewY * 0.5, rw, h * 0.96);
+    const rx = (hw + midX) * 0.5;
+    g.fillRect(rx - rw * 0.45, -hh + skewY * 0.5, rw * 0.9, h * 0.96);
+
+    // Lid rim overhang highlight
+    g.strokeStyle = "rgba(255, 255, 255, 0.35)";
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.moveTo(-lidW, -hh + skewY * 0.22);
+    g.lineTo(midX, -hh + skewY * 1.05);
+    g.lineTo(lidW, -hh + skewY * 0.22);
+    g.stroke();
+
+    // Cute 3D double ribbon bow on top
+    g.strokeStyle = ribColor;
+    g.lineWidth = Math.max(2, w * 0.075);
+    g.beginPath();
+    g.ellipse(-w * 0.13, -hh - skewY * 0.2, w * 0.13, h * 0.09, -0.35, 0, Math.PI * 2);
+    g.stroke();
+    g.beginPath();
+    g.ellipse(w * 0.13, -hh - skewY * 0.2, w * 0.13, h * 0.09, 0.35, 0, Math.PI * 2);
+    g.stroke();
+
+    g.restore();
+  }
+
+  // Build segmented 3D ribbon quads with continuous liquid-silk metallic shading
+  function queueSpiralRibbon(opts, rotY, exp, cx, cy, unit, maxNebRx, backQ, frontQ) {
+    const { turns, phase, t0, t1, w0, w1, palette, nebScaleX, nebWaveY } = opts;
+    const segs = 200;
+    const pts = [];
+
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      const t = t0 + (t1 - t0) * u;
+      const theta = phase + u * Math.PI * 2 * turns + rotY;
+
+      const treeR = coneRadius(t) * 1.045 + Math.pow(u, 3) * 0.05;
+      const treeY = Y_APEX + t * TREE_H;
+
+      const nebR = (0.24 + u * 0.46) * nebScaleX * maxNebRx;
+      const nebY = (t - 0.48) * 0.80 + Math.sin(u * Math.PI * 5 + phase) * nebWaveY;
+
+      const r = treeR + (nebR - treeR) * exp;
+      const y3 = treeY + (nebY - treeY) * exp;
+      const x3 = Math.sin(theta) * r;
+      const z3 = Math.cos(theta) * r * (1 - exp * 0.28);
+
+      const persp = 1 / (1 - z3 * 0.24);
+      const sx = cx + x3 * unit * persp;
+      const sy = cy + y3 * unit * persp;
+      const widthThin = 1 - exp * 0.26;
+      const halfW = (w0 + (w1 - w0) * u) * unit * persp * 0.5 * widthThin;
+
+      pts.push({ sx, sy, z3, theta, halfW });
+    }
+
+    const goldShadow = [148, 102, 24];
+    const goldMid = [226, 178, 78];
+    const goldSpec = [255, 244, 192];
+
+    const redShadow = [104, 8, 22];
+    const redMid = [198, 24, 50];
+    const redSpec = [248, 92, 114];
+
+    for (let i = 0; i < segs; i++) {
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const midZ = (p1.z3 + p2.z3) * 0.5;
+      const midTheta = (p1.theta + p2.theta) * 0.5;
+
+      const nx = Math.sin(midTheta);
+      const nz = Math.cos(midTheta);
+      const diffuse = Math.max(0, Math.min(1, (nx * 0.48 + nz * 0.76 + 0.85) / 1.75));
+      const spec = Math.pow(Math.max(0, nx * 0.35 + nz * 0.90), 6);
+
+      let fill;
+      if (palette === "gold") {
+        const base = [
+          goldShadow[0] + (goldMid[0] - goldShadow[0]) * diffuse,
+          goldShadow[1] + (goldMid[1] - goldShadow[1]) * diffuse,
+          goldShadow[2] + (goldMid[2] - goldShadow[2]) * diffuse,
+        ];
+        fill = lerpRgb(base, goldSpec, spec * 0.85);
+      } else {
+        const base = [
+          redShadow[0] + (redMid[0] - redShadow[0]) * diffuse,
+          redShadow[1] + (redMid[1] - redShadow[1]) * diffuse,
+          redShadow[2] + (redMid[2] - redShadow[2]) * diffuse,
+        ];
+        fill = lerpRgb(base, redSpec, spec * 0.78);
+      }
+
+      const edgeStroke = palette === "gold" ? "rgba(255, 246, 205, 0.55)" : "rgba(255, 170, 185, 0.35)";
+      const item = {
+        z: midZ,
+        draw(g) {
+          g.beginPath();
+          g.moveTo(p1.sx, p1.sy - p1.halfW);
+          g.lineTo(p2.sx, p2.sy - p2.halfW);
+          g.lineTo(p2.sx, p2.sy + p2.halfW);
+          g.lineTo(p1.sx, p1.sy + p1.halfW);
+          g.closePath();
+          g.fillStyle = fill;
+          g.fill();
+          // Tiny overlap stroke eliminates subpixel seams between continuous quads
+          g.strokeStyle = fill;
+          g.lineWidth = 0.75;
+          g.stroke();
+
+          g.strokeStyle = edgeStroke;
+          g.lineWidth = 0.8;
+          g.beginPath();
+          g.moveTo(p1.sx, p1.sy - p1.halfW);
+          g.lineTo(p2.sx, p2.sy - p2.halfW);
+          g.stroke();
+        },
+      };
+
+      if (midZ < -0.015) backQ.push(item);
+      else frontQ.push(item);
+    }
+  }
+
+  function drawHolidayPostcard(g, cx, cy, w, h, tilt, title, isDark, isSelected) {
+    g.save();
+    g.translate(cx, cy);
+    g.rotate(tilt);
+
+    // Drop shadow
+    g.shadowColor = isSelected ? "rgba(255, 232, 168, 0.65)" : "rgba(75, 16, 40, 0.28)";
+    g.shadowBlur = isSelected ? 22 : 14;
+    g.shadowOffsetY = 5;
+
+    g.fillStyle = isDark ? "#88294a" : "#fbf0d4";
+    g.fillRect(-w / 2, -h / 2, w, h);
+
+    g.shadowColor = "transparent";
+    g.shadowBlur = 0;
+    g.shadowOffsetY = 0;
+
+    // Outer & inner foil borders
+    const borderCol = isDark ? "rgba(247, 219, 156, 0.78)" : "rgba(184, 138, 68, 0.68)";
+    g.strokeStyle = borderCol;
+    g.lineWidth = isSelected ? 1.8 : 1.1;
+    const p1 = Math.max(3, w * 0.045);
+    g.strokeRect(-w / 2 + p1, -h / 2 + p1, w - p1 * 2, h - p1 * 2);
+    const p2 = p1 + 2.5;
+    g.lineWidth = 0.7;
+    g.strokeRect(-w / 2 + p2, -h / 2 + p2, w - p2 * 2, h - p2 * 2);
+
+    // Small 5-point gold star
+    drawFacetedStar(g, 0, -h * 0.18, Math.max(4, h * 0.095), Math.max(2, h * 0.042), 0);
+
+    // Italic serif postcard title
+    g.fillStyle = isDark ? "#fff4dc" : "#6e3447";
+    const fs = Math.max(9, Math.round(w * 0.115));
+    g.font = `italic ${fs}px Georgia, "Times New Roman", serif`;
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(title, 0, h * 0.08);
+
+    // Tiny decorative gold rule
+    g.strokeStyle = borderCol;
+    g.lineWidth = 0.9;
+    g.beginPath();
+    g.moveTo(-w * 0.16, h * 0.26);
+    g.lineTo(w * 0.16, h * 0.26);
+    g.stroke();
+
+    g.restore();
+  }
+
+  function drawZoomedHighResPolaroid(g, card, x, y, w, h, tilt, alpha) {
+    if (alpha <= 0.01) return;
+    const photo = card.photo;
+    g.save();
+    g.globalAlpha = alpha;
+    g.translate(x, y);
+    g.rotate(tilt);
+
+    // Lush soft gallery shadow
+    g.shadowColor = "rgba(58, 12, 32, 0.36)";
+    g.shadowBlur = 38;
+    g.shadowOffsetY = 14;
+
+    g.fillStyle = "#fff7e2";
+    g.fillRect(-w / 2, -h / 2, w, h);
+
+    g.shadowColor = "transparent";
+    g.shadowBlur = 0;
+    g.shadowOffsetY = 0;
+
+    const pad = w * 0.048;
+    const chin = h * 0.135;
+    const pw = w - pad * 2;
+    const ph = h - pad - chin;
+    const px = -w / 2 + pad;
+    const py = -h / 2 + pad;
+
+    if (photo.img && photo.loaded) {
+      const iw = photo.img.naturalWidth || photo.img.width;
+      const ih = photo.img.naturalHeight || photo.img.height;
       const scale = Math.max(pw / iw, ph / ih);
       const sw = pw / scale;
       const sh = ph / scale;
       const sx = (iw - sw) * 0.5;
-      const sy = Math.max(0, Math.min(ih - sh, (ih - sh) * focusY));
-      ctx.drawImage(img, sx, sy, sw, sh, pad, pad, pw, ph);
+      const sy = Math.max(0, Math.min(ih - sh, (ih - sh) * photo.focusY));
+      g.drawImage(photo.img, sx, sy, sw, sh, px, py, pw, ph);
     } else {
-      ctx.fillStyle = "#f4dce6";
-      ctx.fillRect(pad, pad, pw, ph);
+      g.drawImage(photo.cardSprite, -w / 2, -h / 2, w, h);
     }
 
-    // Thin inner recess border around photo
-    ctx.strokeStyle = "rgba(60, 30, 42, 0.12)";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(pad, pad, pw, ph);
+    g.strokeStyle = "rgba(95, 58, 42, 0.15)";
+    g.lineWidth = 1.2;
+    g.strokeRect(px, py, pw, ph);
 
-    // Subtle handwritten caption on bottom chin
-    ctx.fillStyle = "#6e4e5b";
-    ctx.font = '19px "Songti SC", "STSong", "Microsoft YaHei", serif';
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(caption, cw / 2, pad + ph + (ch - pad - ph) * 0.52);
+    // Editorial italic Georgia caption + subtle Chinese note
+    const chinCenterY = py + ph + chin * 0.46;
+    g.fillStyle = "#704a36";
+    g.font = `italic ${Math.round(w * 0.062)}px Georgia, "Times New Roman", serif`;
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(photo.title, 0, chinCenterY - h * 0.012);
 
-    const tex = new THREE.CanvasTexture(c);
-    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    return tex;
+    g.fillStyle = "rgba(128, 76, 94, 0.78)";
+    g.font = `${Math.round(w * 0.036)}px "Songti SC", "STSong", "Microsoft YaHei", serif`;
+    g.fillText(photo.note, 0, chinCenterY + h * 0.030);
+
+    g.restore();
   }
 
-  function createPolaroidBackTexture() {
-    const c = document.createElement("canvas");
-    c.width = 256;
-    c.height = 320;
-    const ctx = c.getContext("2d");
-    ctx.fillStyle = "#fff7fa";
-    ctx.fillRect(0, 0, 256, 320);
-    ctx.strokeStyle = "rgba(180, 120, 145, 0.32)";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(12, 12, 232, 296);
-    ctx.fillStyle = "rgba(155, 29, 78, 0.36)";
-    ctx.font = "44px Georgia, serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("✦", 128, 148);
-    ctx.font = "13px Georgia, serif";
-    ctx.fillText("WINTER LETTER", 128, 192);
-    return new THREE.CanvasTexture(c);
+  /* =========================================================================
+   * 8. UI State Synchronizer & Interactive Actions
+   * ======================================================================= */
+  function syncButtons() {
+    expandBtn.textContent = state.expanded ? "聚成树形" : "展开星河";
+    expandBtn.setAttribute("aria-pressed", "false");
+
+    wishBtn.textContent = state.wishing ? "收祝福" : "送祝福";
+    wishBtn.setAttribute("aria-pressed", String(state.wishing));
+
+    autoBtn.textContent = state.autoTour ? "停止" : "演示";
+    autoBtn.setAttribute("aria-pressed", String(state.autoTour));
+
+    if (state.zoomed) {
+      memoryBtn.textContent = `收起 ${state.activePhoto + 1} / ${PHOTOS.length}`;
+      memoryBtn.setAttribute("aria-pressed", "true");
+    } else {
+      memoryBtn.textContent = "看照片";
+      memoryBtn.setAttribute("aria-pressed", "false");
+    }
+
+    hintEl.textContent = state.wishing
+      ? "左右切换祝福  ·  再次点击画面返回"
+      : "轻点相框看大图 · 左右滑动换照片 · 再点收起";
   }
 
-  const polaroidBackTex = createPolaroidBackTexture();
-  const shadowCardTex = makeGlowTexture("rgba(10,35,20,0.42)", "rgba(10,35,20,0.18)", "rgba(10,35,20,0)", 64);
+  function setExpanded(val) {
+    state.expanded = val;
+    if (!val && state.zoomed) {
+      state.zoomed = false;
+    }
+    syncButtons();
+  }
 
-  // Carefully balanced 3D spiral slots so ~7-8 show on the front view (like the screenshot)
-  // and all 14 are evenly spaced around the tree with zero overlap.
-  // Ordered front-heavy first for instant visual magic.
-  const POLAROID_SLOTS = [
-    { t: 0.72, angle: -0.48, tilt: 0.05 },   // 01 upper left front
-    { t: 0.67, angle: 0.42, tilt: -0.07 },   // 02 upper right front
-    { t: 0.54, angle: -0.82, tilt: -0.04 },  // 03 mid-upper left front
-    { t: 0.47, angle: 0.68, tilt: 0.07 },    // 04 mid-upper right front
-    { t: 0.35, angle: -0.92, tilt: 0.06 },   // 05 mid-lower left front
-    { t: 0.28, angle: 0.72, tilt: -0.06 },   // 06 mid-lower right front
-    { t: 0.16, angle: -0.74, tilt: -0.06 },  // 07 bottom left front
-    { t: 0.10, angle: 0.58, tilt: 0.04 },    // 08 bottom right front
-    // Side & back 6 photos so rotating reveals the rest seamlessly
-    { t: 0.62, angle: 2.15, tilt: 0.06 },    // 09 upper back-right
-    { t: 0.56, angle: -2.28, tilt: -0.06 },  // 10 upper back-left
-    { t: 0.40, angle: 3.12, tilt: 0.05 },    // 11 mid back center
-    { t: 0.32, angle: 2.02, tilt: -0.05 },   // 12 mid-lower back-right
-    { t: 0.23, angle: -2.18, tilt: 0.06 },   // 13 lower back-left
-    { t: 0.14, angle: 3.05, tilt: -0.05 },   // 14 bottom back center
-  ];
+  function openPhotoZoom(index) {
+    state.prevPhoto = state.activePhoto;
+    state.activePhoto = ((index % PHOTOS.length) + PHOTOS.length) % PHOTOS.length;
+    state.wishing = false;
+    state.expanded = true;
+    state.zoomed = true;
+    state.slideOffset = 0;
+    syncButtons();
+  }
 
-  const cardGeo = new THREE.PlaneGeometry(0.68, 0.85);
-  const backMat = new THREE.MeshBasicMaterial({ map: polaroidBackTex });
-  const shadowGeo = new THREE.PlaneGeometry(0.84, 1.0);
-  const shadowMat = new THREE.MeshBasicMaterial({ map: shadowCardTex, transparent: true, depthWrite: false });
-
-  let loadedCount = 0;
-  function onPhotoLoaded() {
-    loadedCount++;
-    const pct = Math.min(100, Math.round(18 + (loadedCount / PHOTOS.length) * 82));
-    loaderFill.style.width = pct + "%";
-    if (loadedCount >= PHOTOS.length) {
-      setTimeout(() => loader.classList.add("fade-out"), 240);
+  function stepPhoto(dir) {
+    const nextIdx = ((state.activePhoto + dir) % PHOTOS.length + PHOTOS.length) % PHOTOS.length;
+    if (state.wishing) {
+      state.wishIndex = ((state.wishIndex + dir) % BLESSINGS.length + BLESSINGS.length) % BLESSINGS.length;
+      state.wishSlide = dir * 0.35;
+      playBellChime(659.25);
+      return;
+    }
+    if (state.zoomed) {
+      state.prevPhoto = state.activePhoto;
+      state.activePhoto = nextIdx;
+      state.slideOffset = dir;
+      syncButtons();
+    } else {
+      // If not zoomed yet, open zoomed view at next/prev photo just like the reference!
+      openPhotoZoom(nextIdx);
+      state.slideOffset = dir * 0.6;
     }
   }
-  // Safety fallback in case a single image takes long
-  setTimeout(() => loader.classList.add("fade-out"), 3800);
 
-  PHOTOS.forEach((photo, idx) => {
-    const slot = POLAROID_SLOTS[idx];
-    const holder = new THREE.Group();
+  function triggerStorm() {
+    state.stormEnergy = 1.0;
+    state.rotVel = (state.rotVel >= 0 ? 1 : -1) * 2.6;
+    playBellChime(783.99);
+  }
 
-    const frontMat = new THREE.MeshBasicMaterial({
-      map: renderPolaroidTexture(null, photo.caption, photo.focusY),
-    });
-    const frontMesh = new THREE.Mesh(cardGeo, frontMat);
-    frontMesh.userData.photoIndex = idx;
-    holder.add(frontMesh);
+  function toggleWish(force) {
+    const next = typeof force === "boolean" ? force : !state.wishing;
+    state.wishing = next;
+    if (next) {
+      state.zoomed = false;
+      state.autoTour = false;
+      playBellChime(523.25);
+    }
+    syncButtons();
+  }
 
-    const backMesh = new THREE.Mesh(cardGeo, backMat);
-    backMesh.rotation.y = Math.PI;
-    backMesh.position.z = -0.008;
-    holder.add(backMesh);
+  function toggleAutoTour(force) {
+    const next = typeof force === "boolean" ? force : !state.autoTour;
+    state.autoTour = next;
+    state.autoTimer = 0;
+    state.autoPhase = 0;
+    if (next) {
+      state.wishing = false;
+      state.expanded = true;
+      openPhotoZoom(state.activePhoto);
+      showToast("自动巡览已开启 ✨");
+    }
+    syncButtons();
+  }
 
-    const dropShadow = new THREE.Mesh(shadowGeo, shadowMat);
-    dropShadow.position.set(0.02, -0.04, -0.03);
-    holder.add(dropShadow);
-
-    // Tree position
-    const r = treeRadiusAt(slot.t) * 1.16 + 0.12;
-    const y = TREE_BOTTOM + slot.t * TREE_HEIGHT;
-    const treePos = new THREE.Vector3(Math.sin(slot.angle) * r, y, Math.cos(slot.angle) * r);
-    const treeRot = new THREE.Euler(-0.16, slot.angle, slot.tilt, "YXZ");
-
-    // Galaxy carousel position (even 14-photo ring facing outward)
-    const gAngle = (idx / PHOTOS.length) * Math.PI * 2;
-    const gR = 3.85;
-    const gY = 0.92 + Math.sin(idx * 1.4) * 0.42;
-    const galPos = new THREE.Vector3(Math.sin(gAngle) * gR, gY, Math.cos(gAngle) * gR);
-    const galRot = new THREE.Euler(0, gAngle, (idx % 2 === 0 ? 1 : -1) * 0.04, "YXZ");
-
-    holder.position.copy(treePos);
-    holder.rotation.copy(treeRot);
-    holder.userData = {
-      idx,
-      treePos,
-      treeRot,
-      galPos,
-      galRot,
-      treeAngle: slot.angle,
-      galAngle: gAngle,
-      dropShadow,
-      baseScale: 0.96 + (1 - slot.t) * 0.14,
-      phase: idx * 0.7,
-    };
-    holder.scale.setScalar(holder.userData.baseScale);
-
-    treeGroup.add(holder);
-    polaroids.push(holder);
-    polaroidClickables.push(frontMesh);
-
-    // Load thumbnail image asynchronously
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      const oldTex = frontMat.map;
-      frontMat.map = renderPolaroidTexture(img, photo.caption, photo.focusY);
-      frontMat.needsUpdate = true;
-      if (oldTex) oldTex.dispose();
-      onPhotoLoaded();
-    };
-    img.onerror = onPhotoLoaded;
-    img.src = photo.thumb;
+  expandBtn.addEventListener("click", () => {
+    if (state.autoTour) state.autoTour = false;
+    if (state.wishing) state.wishing = false;
+    setExpanded(!state.expanded);
   });
 
-  /* --- 3D Swirling Snow Particles --- */
-  const SNOW_COUNT = 320;
-  const snowPos = new Float32Array(SNOW_COUNT * 3);
-  const snowSpeeds = new Float32Array(SNOW_COUNT);
-  for (let i = 0; i < SNOW_COUNT; i++) {
-    snowPos[i * 3] = (Math.random() - 0.5) * 14;
-    snowPos[i * 3 + 1] = Math.random() * 11 - 3.5;
-    snowPos[i * 3 + 2] = (Math.random() - 0.5) * 14;
-    snowSpeeds[i] = 0.008 + Math.random() * 0.018;
-  }
-  const snowGeo = new THREE.BufferGeometry();
-  snowGeo.setAttribute("position", new THREE.BufferAttribute(snowPos, 3));
-  const snowMat = new THREE.PointsMaterial({
-    size: 0.14,
-    map: makeGlowTexture("rgba(255,255,255,1)", "rgba(255,255,255,0.65)", "rgba(255,255,255,0)", 64),
-    transparent: true,
-    opacity: 0.85,
-    depthWrite: false,
+  stormBtn.addEventListener("click", triggerStorm);
+  wishBtn.addEventListener("click", () => toggleWish());
+  autoBtn.addEventListener("click", () => toggleAutoTour());
+  prevBtn.addEventListener("click", () => {
+    if (state.autoTour) state.autoTour = false;
+    stepPhoto(-1);
+    syncButtons();
   });
-  const snowPoints = new THREE.Points(snowGeo, snowMat);
-  scene.add(snowPoints);
+  nextBtn.addEventListener("click", () => {
+    if (state.autoTour) state.autoTour = false;
+    stepPhoto(1);
+    syncButtons();
+  });
+  memoryBtn.addEventListener("click", () => {
+    if (state.autoTour) state.autoTour = false;
+    if (state.zoomed) {
+      state.zoomed = false;
+      syncButtons();
+    } else {
+      openPhotoZoom(state.activePhoto);
+    }
+  });
 
-  /* --- Resize Handling --- */
-  function handleResize() {
-    const rect = stageCard.getBoundingClientRect();
-    const w = Math.max(1, Math.floor(rect.width));
-    const h = Math.max(1, Math.floor(rect.height));
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    // Frame the tree nicely on both narrow phones and wider tablets/desktops
-    const dist = camera.aspect < 0.62 ? 13.8 : camera.aspect < 0.78 ? 12.6 : camera.aspect > 1.05 ? 10.8 : 11.6;
-    camera.position.z = dist;
-    camera.updateProjectionMatrix();
-
-    fxDpr = Math.min(window.devicePixelRatio || 1, 2);
-    fxW = w;
-    fxH = h;
-    fxCanvas.width = Math.floor(w * fxDpr);
-    fxCanvas.height = Math.floor(h * fxDpr);
-    fxCtx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
-  }
-  window.addEventListener("resize", handleResize);
-  initAmbientFX();
-  handleResize();
-
-  /* -----------------------------------------------------------
-   * 5. Pointer Drag Rotation & Raycast Click on Polaroids
-   * --------------------------------------------------------- */
-  const raycaster = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
-
-  function shortestAngleDiff(from, to) {
-    let diff = ((to - from + Math.PI) % (Math.PI * 2)) - Math.PI;
-    if (diff < -Math.PI) diff += Math.PI * 2;
-    return diff;
+  /* =========================================================================
+   * 9. Canvas Pointer / Touch / Swipe & Hit-Testing
+   * ======================================================================= */
+  function getCanvasPoint(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    };
   }
 
-  function focusPhotoOnTree(idx, openAfter = false) {
-    state.currentIndex = ((idx % PHOTOS.length) + PHOTOS.length) % PHOTOS.length;
-    const p = polaroids[state.currentIndex];
-    const desiredAngle = state.galaxy ? -p.userData.galAngle : -p.userData.treeAngle;
-    state.targetRotY = state.rotY + shortestAngleDiff(state.rotY, desiredAngle);
-    state.highlightIdx = state.currentIndex;
-    state.highlightTimer = 110;
-    if (openAfter) openLightbox(state.currentIndex);
+  function hitTestPolaroid(px, py) {
+    // Test front-most drawn Polaroids first
+    const candidates = polaroidCards
+      .filter((c) => c.hitBox.w > 10)
+      .sort((a, b) => b.hitBox.z - a.hitBox.z);
+
+    for (const c of candidates) {
+      const hb = c.hitBox;
+      const dx = px - hb.x;
+      const dy = py - hb.y;
+      const cos = Math.cos(-hb.tilt);
+      const sin = Math.sin(-hb.tilt);
+      const lx = dx * cos - dy * sin;
+      const ly = dx * sin + dy * cos;
+      if (Math.abs(lx) <= hb.w * 0.54 && Math.abs(ly) <= hb.h * 0.54) {
+        return c.idx;
+      }
+    }
+    return -1;
   }
 
-  stageCard.addEventListener("pointerdown", (e) => {
-    state.isDragging = true;
+  canvas.addEventListener("pointerdown", (e) => {
+    const pt = getCanvasPoint(e);
+    state.dragging = true;
     state.dragMoved = false;
-    state.dragStartX = e.clientX;
-    state.dragStartY = e.clientY;
-    state.dragLastX = e.clientX;
-    state.targetRotY = null;
-    if (state.demo) toggleDemo(false);
-    stageCard.setPointerCapture(e.pointerId);
+    state.dragStartX = pt.x;
+    state.dragStartY = pt.y;
+    state.dragLastX = pt.x;
+    state.swipeDeltaX = 0;
+    if (state.autoTour) {
+      state.autoTour = false;
+      syncButtons();
+    }
+    canvas.setPointerCapture(e.pointerId);
   });
 
-  stageCard.addEventListener("pointermove", (e) => {
-    if (!state.isDragging) return;
-    const dx = e.clientX - state.dragLastX;
-    state.dragLastX = e.clientX;
-    if (Math.hypot(e.clientX - state.dragStartX, e.clientY - state.dragStartY) > 8) {
+  canvas.addEventListener("pointermove", (e) => {
+    const pt = getCanvasPoint(e);
+    if (!state.dragging) {
+      // Subtle pointer cursor feedback over clickable Polaroids
+      const hit = !state.wishing && (state.zoomed || hitTestPolaroid(pt.x, pt.y) >= 0);
+      canvas.style.cursor = hit ? "pointer" : "grab";
+      return;
+    }
+
+    const dx = pt.x - state.dragLastX;
+    state.dragLastX = pt.x;
+    const totalDx = pt.x - state.dragStartX;
+    const totalDy = pt.y - state.dragStartY;
+
+    if (Math.hypot(totalDx, totalDy) > 7) {
       state.dragMoved = true;
     }
-    state.rotY += dx * 0.0085;
-    state.rotVelocity = dx * 0.0085;
+
+    if (state.zoomed || state.wishing) {
+      state.swipeDeltaX = totalDx;
+    } else {
+      state.rotY += dx * 0.0075;
+      state.rotVel = Math.max(-2.5, Math.min(2.5, dx * 0.22));
+    }
   });
 
-  stageCard.addEventListener("pointerup", (e) => {
-    if (!state.isDragging) return;
-    state.isDragging = false;
-    if (!state.dragMoved) {
-      // Check if user tapped a polaroid frame
-      const rect = sceneCanvas.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(polaroidClickables, false);
-      if (hits.length > 0) {
-        const hitIdx = hits[0].object.userData.photoIndex;
-        focusPhotoOnTree(hitIdx, true);
+  canvas.addEventListener("pointerup", (e) => {
+    if (!state.dragging) return;
+    state.dragging = false;
+    const pt = getCanvasPoint(e);
+    const totalDx = pt.x - state.dragStartX;
+
+    if (state.dragMoved) {
+      if ((state.zoomed || state.wishing) && Math.abs(totalDx) > 42) {
+        stepPhoto(totalDx < 0 ? 1 : -1);
+      }
+      state.swipeDeltaX = 0;
+      return;
+    }
+
+    state.swipeDeltaX = 0;
+
+    // Tap action
+    if (state.wishing) {
+      toggleWish(false);
+      return;
+    }
+
+    if (state.zoomed) {
+      // Tapping zoomed card or backdrop closes zoom seamlessly
+      state.zoomed = false;
+      syncButtons();
+      return;
+    }
+
+    const hitIdx = hitTestPolaroid(pt.x, pt.y);
+    if (hitIdx >= 0) {
+      openPhotoZoom(hitIdx);
+      return;
+    }
+
+    // Tapping tree foliage toggles tree <-> nebula just like the reference!
+    setExpanded(!state.expanded);
+  });
+
+  canvas.addEventListener("pointercancel", () => {
+    state.dragging = false;
+    state.swipeDeltaX = 0;
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") stepPhoto(-1);
+    else if (e.key === "ArrowRight") stepPhoto(1);
+    else if (e.key === "Escape") {
+      if (state.zoomed) {
+        state.zoomed = false;
+        syncButtons();
+      } else if (state.wishing) {
+        toggleWish(false);
       }
     }
   });
 
-  stageCard.addEventListener("pointercancel", () => {
-    state.isDragging = false;
-  });
-
-  /* -----------------------------------------------------------
-   * 6. Lightbox Photo Viewer
-   * --------------------------------------------------------- */
-  PHOTOS.forEach((_, i) => {
-    const dot = document.createElement("span");
-    dot.className = "lb-dot";
-    dot.addEventListener("click", (e) => {
-      e.stopPropagation();
-      showLightboxPhoto(i);
-    });
-    lbDots.appendChild(dot);
-  });
-
-  function showLightboxPhoto(idx) {
-    state.currentIndex = ((idx % PHOTOS.length) + PHOTOS.length) % PHOTOS.length;
-    const photo = PHOTOS[state.currentIndex];
-    lbCard.classList.add("switching");
-
-    const preload = new Image();
-    preload.onload = () => {
-      lbImg.src = photo.full;
-      lbImg.classList.toggle("is-landscape", !!photo.landscape);
-      lbImg.style.objectPosition = `center ${Math.round((photo.focusY || 0.28) * 100)}%`;
-      lbCaption.textContent = photo.caption;
-      lbCounter.textContent = `${String(state.currentIndex + 1).padStart(2, "0")} / ${PHOTOS.length}`;
-      lbCard.classList.remove("switching");
-    };
-    preload.onerror = () => {
-      lbImg.src = photo.thumb;
-      lbCard.classList.remove("switching");
-    };
-    preload.src = photo.full;
-
-    Array.from(lbDots.children).forEach((d, i) => {
-      d.classList.toggle("active", i === state.currentIndex);
-    });
-    focusPhotoOnTree(state.currentIndex, false);
-  }
-
-  function openLightbox(idx) {
-    state.lightboxOpen = true;
-    lightbox.classList.remove("hidden");
-    showLightboxPhoto(idx);
-  }
-
-  function closeLightbox() {
-    state.lightboxOpen = false;
-    lightbox.classList.add("hidden");
-  }
-
-  // Tap card or backdrop to close
-  let lbTouchStartX = 0, lbTouchStartY = 0;
-  lightbox.addEventListener("touchstart", (e) => {
-    if (e.touches.length === 1) {
-      lbTouchStartX = e.touches[0].clientX;
-      lbTouchStartY = e.touches[0].clientY;
-    }
-  }, { passive: true });
-
-  lightbox.addEventListener("touchend", (e) => {
-    if (e.changedTouches.length !== 1) return;
-    const dx = e.changedTouches[0].clientX - lbTouchStartX;
-    const dy = e.changedTouches[0].clientY - lbTouchStartY;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      showLightboxPhoto(state.currentIndex + (dx < 0 ? 1 : -1));
-    }
-  }, { passive: true });
-
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox || lbCard.contains(e.target)) {
-      closeLightbox();
-    }
-  });
-  lbPrev.addEventListener("click", (e) => {
-    e.stopPropagation();
-    showLightboxPhoto(state.currentIndex - 1);
-  });
-  lbNext.addEventListener("click", (e) => {
-    e.stopPropagation();
-    showLightboxPhoto(state.currentIndex + 1);
-  });
-
-  window.addEventListener("keydown", (e) => {
-    if (state.lightboxOpen) {
-      if (e.key === "Escape") closeLightbox();
-      else if (e.key === "ArrowLeft") showLightboxPhoto(state.currentIndex - 1);
-      else if (e.key === "ArrowRight") showLightboxPhoto(state.currentIndex + 1);
-    } else if (!blessModal.classList.contains("hidden") && e.key === "Escape") {
-      blessModal.classList.add("hidden");
-    }
-  });
-
-  /* -----------------------------------------------------------
-   * 7. Controls: Galaxy, Snow Swirl, Blessings, Demo, Prev/Next
-   * --------------------------------------------------------- */
-  function toggleGalaxy(force) {
-    state.galaxy = typeof force === "boolean" ? force : !state.galaxy;
-    btnGalaxy.classList.toggle("active", state.galaxy);
-    btnGalaxy.setAttribute("aria-pressed", String(state.galaxy));
-    btnGalaxy.textContent = state.galaxy ? "聚拢圣诞树" : "展开星河";
-    state.targetRotY = null;
-    if (state.galaxy) state.rotVelocity = 0.012;
-  }
-
-  function toggleSnow(force) {
-    state.snowSwirl = typeof force === "boolean" ? force : !state.snowSwirl;
-    btnSnow.classList.toggle("active", state.snowSwirl);
-    btnSnow.setAttribute("aria-pressed", String(state.snowSwirl));
-    if (state.snowSwirl) showToast("旋转风雪已开启 ❄️");
-  }
-
-  function spawnWishes(count = 7) {
-    for (let i = 0; i < count; i++) {
-      setTimeout(() => {
-        const tag = document.createElement("div");
-        tag.className = "wish-tag";
-        tag.textContent = WISHES[Math.floor(Math.random() * WISHES.length)];
-        tag.style.left = (8 + Math.random() * 68) + "%";
-        tag.style.animationDuration = (4.4 + Math.random() * 1.8) + "s";
-        wishLayer.appendChild(tag);
-        setTimeout(() => tag.remove(), 6500);
-      }, i * 240);
-    }
-    playChime();
-  }
-
-  function toggleDemo(force) {
-    state.demo = typeof force === "boolean" ? force : !state.demo;
-    btnDemo.classList.toggle("active", state.demo);
-    btnDemo.setAttribute("aria-pressed", String(state.demo));
-    btnDemo.textContent = state.demo ? "停止演示" : "演示";
-    state.demoTimer = 0;
-    state.demoStep = 0;
-    if (state.demo) {
-      showToast("开始自动演示 ✨");
-      spawnWishes(5);
-    }
-  }
-
-  btnGalaxy.addEventListener("click", () => toggleGalaxy());
-  btnSnow.addEventListener("click", () => toggleSnow());
-  btnBless.addEventListener("click", () => {
-    spawnWishes(8);
-    blessModal.classList.remove("hidden");
-  });
-  btnMoreWish.addEventListener("click", () => {
-    spawnWishes(9);
-  });
-  btnCloseBless.addEventListener("click", () => {
-    blessModal.classList.add("hidden");
-  });
-  blessModal.addEventListener("click", (e) => {
-    if (e.target === blessModal) blessModal.classList.add("hidden");
-  });
-  btnDemo.addEventListener("click", () => toggleDemo());
-
-  btnPrev.addEventListener("click", () => {
-    if (state.lightboxOpen) showLightboxPhoto(state.currentIndex - 1);
-    else focusPhotoOnTree(state.currentIndex - 1, false);
-  });
-  btnNext.addEventListener("click", () => {
-    if (state.lightboxOpen) showLightboxPhoto(state.currentIndex + 1);
-    else focusPhotoOnTree(state.currentIndex + 1, false);
-  });
-  btnView.addEventListener("click", () => {
-    openLightbox(state.currentIndex);
-  });
-
-  /* -----------------------------------------------------------
-   * 8. Built-in Web Audio Christmas Music Box (zero MP3 needed)
-   * --------------------------------------------------------- */
+  /* =========================================================================
+   * 10. Built-in Warm Celesta / Christmas Music Box Synthesizer
+   * ======================================================================= */
   let audioCtx = null;
-  let musicTimer = null;
-  let noteStep = 0;
+  let melodyTimer = null;
+  let melodyIdx = 0;
 
-  // Gentle music box medley: "We Wish You a Merry Christmas" + "Jingle Bells"
-  const NOTE_FREQ = {
-    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, B4: 493.88,
-    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, A5: 880.0,
-    R: 0,
+  const FREQ = {
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.0, A4: 440.0, B4: 493.88,
+    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.0, R: 0,
   };
-  const MELODY = [
-    // We Wish You a Merry Christmas
-    ["D4", 1], ["G4", 1], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5],
+
+  const SONG = [
+    ["D4", 1], ["G4", 1], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["Fs4", 0.5],
     ["E4", 1], ["E4", 1], ["E4", 1], ["A4", 1], ["A4", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 0.5],
-    ["Fs5", 0], ["F4", 1], ["D4", 1], ["D4", 1], ["B4", 1], ["B4", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5],
-    ["G4", 1], ["E4", 1], ["D4", 0.5], ["D4", 0.5], ["E4", 1], ["A4", 1], ["F4", 1], ["G4", 2], ["R", 1],
-    // Jingle Bells chorus
-    ["E5", 1], ["E5", 1], ["E5", 2], ["E5", 1], ["E5", 1], ["E5", 2],
-    ["E5", 1], ["G5", 1], ["C5", 1.5], ["D5", 0.5], ["E5", 3], ["R", 1],
-    ["F5", 1], ["F5", 1], ["F5", 1.5], ["F5", 0.5], ["F5", 1], ["E5", 1], ["E5", 1], ["E5", 0.5], ["E5", 0.5],
-    ["E5", 1], ["D5", 1], ["D5", 1], ["E5", 1], ["D5", 2], ["G5", 2],
+    ["Fs4", 1], ["D4", 1], ["D4", 1], ["B4", 1], ["B4", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5],
+    ["G4", 1], ["E4", 1], ["D4", 0.5], ["D4", 0.5], ["E4", 1], ["A4", 1], ["Fs4", 1], ["G4", 2.2], ["R", 0.8],
     ["E5", 1], ["E5", 1], ["E5", 2], ["E5", 1], ["E5", 1], ["E5", 2],
     ["E5", 1], ["G5", 1], ["C5", 1.5], ["D5", 0.5], ["E5", 3], ["R", 1],
     ["F5", 1], ["F5", 1], ["F5", 1.5], ["F5", 0.5], ["F5", 1], ["E5", 1], ["E5", 1], ["E5", 0.5], ["E5", 0.5],
     ["G5", 1], ["G5", 1], ["F5", 1], ["D5", 1], ["C5", 3], ["R", 1],
-  ].filter((n) => n[1] > 0);
+  ];
 
-  function ensureAudio() {
+  function initAudio() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) audioCtx = new AC();
@@ -1137,326 +1381,675 @@
     if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
   }
 
-  function playMusicBoxNote(freq, durSec, gainPeak = 0.08) {
+  function playNote(freq, dur, vol = 0.07) {
     if (!audioCtx || !freq) return;
-    const now = audioCtx.currentTime;
-    const osc1 = audioCtx.createOscillator();
-    const osc2 = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc1.type = "sine";
-    osc1.frequency.setValueAtTime(freq, now);
-    osc2.type = "triangle";
-    osc2.frequency.setValueAtTime(freq * 2, now);
-
+    const t0 = audioCtx.currentTime;
+    const o1 = audioCtx.createOscillator();
+    const o2 = audioCtx.createOscillator();
+    const g1 = audioCtx.createGain();
     const g2 = audioCtx.createGain();
-    g2.gain.setValueAtTime(0.18, now);
-    g2.gain.exponentialRampToValueAtTime(0.001, now + durSec * 0.6);
 
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(gainPeak, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.45, durSec * 1.45));
+    o1.type = "sine";
+    o1.frequency.setValueAtTime(freq, t0);
+    o2.type = "triangle";
+    o2.frequency.setValueAtTime(freq * 2, t0);
 
-    osc1.connect(gain);
-    osc2.connect(g2);
-    g2.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc1.start(now);
-    osc2.start(now);
-    osc1.stop(now + Math.max(0.5, durSec * 1.5));
-    osc2.stop(now + Math.max(0.5, durSec * 1.5));
+    g2.gain.setValueAtTime(0.16, t0);
+    g2.gain.exponentialRampToValueAtTime(0.001, t0 + dur * 0.55);
+
+    g1.gain.setValueAtTime(0.0001, t0);
+    g1.gain.linearRampToValueAtTime(vol, t0 + 0.014);
+    g1.gain.exponentialRampToValueAtTime(0.0008, t0 + Math.max(0.55, dur * 1.5));
+
+    o1.connect(g1);
+    o2.connect(g2);
+    g2.connect(g1);
+    g1.connect(audioCtx.destination);
+
+    o1.start(t0);
+    o2.start(t0);
+    o1.stop(t0 + Math.max(0.6, dur * 1.55));
+    o2.stop(t0 + Math.max(0.6, dur * 1.55));
   }
 
-  function playChime() {
+  function playBellChime(root = 523.25) {
     if (!audioCtx || audioCtx.state !== "running") return;
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-      setTimeout(() => playMusicBoxNote(f, 0.55, 0.045), i * 85);
+    [root, root * 1.25, root * 1.5].forEach((f, i) => {
+      setTimeout(() => playNote(f, 0.45, 0.035), i * 70);
     });
   }
 
-  function scheduleNextNote() {
-    if (!state.musicPlaying) return;
-    const [note, beats] = MELODY[noteStep % MELODY.length];
-    noteStep++;
-    const beatMs = 340;
-    const durSec = (beats * beatMs) / 1000;
-    if (NOTE_FREQ[note]) {
-      playMusicBoxNote(NOTE_FREQ[note], durSec, 0.075);
-      // Soft octave-below harmony on downbeats
-      if (beats >= 1.5) playMusicBoxNote(NOTE_FREQ[note] * 0.5, durSec * 1.2, 0.025);
+  function tickMelody() {
+    if (!state.musicOn) return;
+    const [n, beats] = SONG[melodyIdx % SONG.length];
+    melodyIdx++;
+    const beatMs = 335;
+    const dur = (beats * beatMs) / 1000;
+    if (FREQ[n]) {
+      playNote(FREQ[n], dur, 0.072);
+      if (beats >= 1.5) playNote(FREQ[n] * 0.5, dur * 1.25, 0.024);
     }
-    musicTimer = setTimeout(scheduleNextNote, beats * beatMs);
+    melodyTimer = setTimeout(tickMelody, beats * beatMs);
   }
 
-  btnMusic.addEventListener("click", () => {
-    ensureAudio();
-    state.musicPlaying = !state.musicPlaying;
-    btnMusic.classList.toggle("active", state.musicPlaying);
-    btnMusic.setAttribute("aria-pressed", String(state.musicPlaying));
-    if (state.musicPlaying) {
-      scheduleNextNote();
+  audioBtn.addEventListener("click", () => {
+    initAudio();
+    state.musicOn = !state.musicOn;
+    audioBtn.setAttribute("aria-pressed", String(state.musicOn));
+    if (state.musicOn) {
+      tickMelody();
       showToast("圣诞八音盒已开启 ♫");
     } else {
-      clearTimeout(musicTimer);
+      clearTimeout(melodyTimer);
     }
   });
 
-  /* -----------------------------------------------------------
-   * 9. Offline-Friendly Webcam Motion Gesture Control
-   * --------------------------------------------------------- */
-  let gestureStream = null;
-  let gestureRaf = null;
-  const gCanvas = document.createElement("canvas");
-  gCanvas.width = 64;
-  gCanvas.height = 48;
-  const gCtx = gCanvas.getContext("2d", { willReadFrequently: true });
-  let prevFrame = null;
-  let prevCenterX = null;
-  let gestureCooldown = 0;
+  /* =========================================================================
+   * 11. Offline Camera Motion Gesture Control
+   * ======================================================================= */
+  let camStream = null;
+  let camRaf = null;
+  const motionC = document.createElement("canvas");
+  motionC.width = 64;
+  motionC.height = 48;
+  const motionCtx = motionC.getContext("2d", { willReadFrequently: true });
+  let prevPixels = null;
+  let prevMotionX = null;
+  let lastGestureAt = 0;
 
-  function stopGesture() {
-    state.gestureActive = false;
-    btnGesture.classList.remove("active");
-    btnGesture.setAttribute("aria-pressed", "false");
-    btnGesture.textContent = "开启手势";
-    gestureHud.classList.add("hidden");
-    cancelAnimationFrame(gestureRaf);
-    if (gestureStream) {
-      gestureStream.getTracks().forEach((t) => t.stop());
-      gestureStream = null;
+  function stopCamera() {
+    state.cameraOn = false;
+    cameraBtn.setAttribute("aria-pressed", "false");
+    cameraBtn.textContent = "开启手势";
+    camHud.hidden = true;
+    cancelAnimationFrame(camRaf);
+    if (camStream) {
+      camStream.getTracks().forEach((t) => t.stop());
+      camStream = null;
     }
-    prevFrame = null;
-    prevCenterX = null;
+    prevPixels = null;
+    prevMotionX = null;
   }
 
-  function processGestureFrame() {
-    if (!state.gestureActive) return;
-    if (gestureVideo.readyState >= 2) {
-      gCtx.drawImage(gestureVideo, 0, 0, 64, 48);
-      const data = gCtx.getImageData(0, 0, 64, 48).data;
-      if (prevFrame) {
-        let sumX = 0, count = 0;
+  function pollCameraGesture() {
+    if (!state.cameraOn) return;
+    if (camVideo.readyState >= 2) {
+      motionCtx.drawImage(camVideo, 0, 0, 64, 48);
+      const data = motionCtx.getImageData(0, 0, 64, 48).data;
+      if (prevPixels) {
+        let sumX = 0;
+        let active = 0;
         for (let y = 0; y < 48; y += 2) {
           for (let x = 0; x < 64; x += 2) {
-            const idx = (y * 64 + x) * 4;
+            const k = (y * 64 + x) * 4;
             const diff =
-              Math.abs(data[idx] - prevFrame[idx]) +
-              Math.abs(data[idx + 1] - prevFrame[idx + 1]) +
-              Math.abs(data[idx + 2] - prevFrame[idx + 2]);
-            if (diff > 75) {
-              sumX += 64 - x; // mirrored
-              count++;
+              Math.abs(data[k] - prevPixels[k]) +
+              Math.abs(data[k + 1] - prevPixels[k + 1]) +
+              Math.abs(data[k + 2] - prevPixels[k + 2]);
+            if (diff > 78) {
+              sumX += 64 - x;
+              active++;
             }
           }
         }
         const now = performance.now();
-        if (count > 260 && now - gestureCooldown > 1600) {
-          gestureCooldown = now;
-          toggleGalaxy();
-          gestureStatus.textContent = state.galaxy ? "已展开星河 ✨" : "已聚拢圣诞树 🎄";
-        } else if (count > 26) {
-          const cx = sumX / count;
-          if (prevCenterX !== null) {
-            const dx = cx - prevCenterX;
-            if (Math.abs(dx) > 4.2) {
-              state.targetRotY = null;
-              state.rotVelocity = dx * 0.011;
-              if (state.lightboxOpen && Math.abs(dx) > 10 && now - gestureCooldown > 750) {
-                gestureCooldown = now;
-                showLightboxPhoto(state.currentIndex + (dx < 0 ? 1 : -1));
+        if (active > 250 && now - lastGestureAt > 1500) {
+          lastGestureAt = now;
+          setExpanded(!state.expanded);
+          camStatus.textContent = state.expanded ? "已展开星河 ✨" : "已聚成树形 🎄";
+        } else if (active > 24) {
+          const cx = sumX / active;
+          if (prevMotionX !== null) {
+            const dx = cx - prevMotionX;
+            if (Math.abs(dx) > 4.5) {
+              if ((state.zoomed || state.wishing) && Math.abs(dx) > 9.5 && now - lastGestureAt > 780) {
+                lastGestureAt = now;
+                stepPhoto(dx < 0 ? 1 : -1);
+              } else {
+                state.rotVel = dx * 0.25;
               }
-              gestureStatus.textContent = dx > 0 ? "向右旋转 →" : "← 向左旋转";
+              camStatus.textContent = dx > 0 ? "向右挥动 →" : "← 向左挥动";
             }
           }
-          prevCenterX = cx;
+          prevMotionX = cx;
         } else {
-          prevCenterX = null;
+          prevMotionX = null;
         }
       }
-      prevFrame = new Uint8ClampedArray(data);
+      prevPixels = new Uint8ClampedArray(data);
     }
-    gestureRaf = requestAnimationFrame(processGestureFrame);
+    camRaf = requestAnimationFrame(pollCameraGesture);
   }
 
-  btnGesture.addEventListener("click", async () => {
-    if (state.gestureActive) {
-      stopGesture();
+  cameraBtn.addEventListener("click", async () => {
+    if (state.cameraOn) {
+      stopCamera();
       showToast("手势控制已关闭");
       return;
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      showToast("当前浏览器不支持摄像头手势");
+      showToast("当前环境不支持摄像头手势");
       return;
     }
     try {
-      gestureStream = await navigator.mediaDevices.getUserMedia({
+      camStream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "user", width: { ideal: 240 }, height: { ideal: 180 } },
         audio: false,
       });
-      gestureVideo.srcObject = gestureStream;
-      await gestureVideo.play();
-      state.gestureActive = true;
-      btnGesture.classList.add("active");
-      btnGesture.setAttribute("aria-pressed", "true");
-      btnGesture.textContent = "关闭手势";
-      gestureHud.classList.remove("hidden");
-      gestureStatus.textContent = "左右挥手旋转 · 大幅挥动展开";
+      camVideo.srcObject = camStream;
+      await camVideo.play();
+      state.cameraOn = true;
+      cameraBtn.setAttribute("aria-pressed", "true");
+      cameraBtn.textContent = "关闭手势";
+      camHud.hidden = false;
+      camStatus.textContent = "左右挥手旋转 · 大幅挥动展开";
       showToast("手势已开启，试试左右挥手 👋");
-      processGestureFrame();
-    } catch (err) {
-      showToast("未获取摄像头权限，可直接滑动交互");
+      pollCameraGesture();
+    } catch (_) {
+      showToast("未获取摄像头权限，可直接触屏滑动");
     }
   });
 
-  /* -----------------------------------------------------------
-   * 10. Main Render Loop
-   * --------------------------------------------------------- */
-  const tmpVec = new THREE.Vector3();
-  let lastTime = performance.now();
+  /* =========================================================================
+   * 12. Main Silky 60/120fps Render Loop
+   * ======================================================================= */
+  let prevTime = performance.now();
 
-  function animate(now) {
-    requestAnimationFrame(animate);
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
-    lastTime = now;
+  function renderFrame(now) {
+    requestAnimationFrame(renderFrame);
+    const dt = Math.min(0.05, Math.max(0.001, (now - prevTime) / 1000));
+    prevTime = now;
 
-    // 1. Demo automation
-    if (state.demo && !state.lightboxOpen) {
-      state.demoTimer += dt;
-      if (state.demoStep === 0 && state.demoTimer > 4.2) {
-        toggleGalaxy(true);
-        state.demoStep = 1;
-        state.demoTimer = 0;
-      } else if (state.demoStep === 1 && state.demoTimer > 4.8) {
-        spawnWishes(6);
-        toggleSnow(true);
-        state.demoStep = 2;
-        state.demoTimer = 0;
-      } else if (state.demoStep === 2 && state.demoTimer > 4.0) {
-        toggleGalaxy(false);
-        toggleSnow(false);
-        focusPhotoOnTree((state.currentIndex + 1) % PHOTOS.length, false);
-        state.demoStep = 3;
-        state.demoTimer = 0;
-      } else if (state.demoStep === 3 && state.demoTimer > 3.2) {
-        state.targetRotY = null;
-        state.demoStep = 0;
-        state.demoTimer = 0;
+    // 1) Auto Tour sequencer
+    if (state.autoTour) {
+      state.autoTimer += dt;
+      if (state.autoTimer > 3.2) {
+        state.autoTimer = 0;
+        stepPhoto(1);
       }
     }
 
-    // 2. Smooth rotation & inertia
-    if (state.targetRotY !== null && !state.isDragging) {
-      const diff = state.targetRotY - state.rotY;
-      state.rotY += diff * 0.085;
-      if (Math.abs(diff) < 0.002) {
-        state.rotY = state.targetRotY;
-        state.targetRotY = null;
+    // 2) Critically-damped spring interpolation
+    state.expandMix = damp(state.expandMix, state.expanded ? 1 : 0, 5.4, dt);
+    state.zoomMix = damp(state.zoomMix, state.zoomed ? 1 : 0, 7.5, dt);
+    state.wishMix = damp(state.wishMix, state.wishing ? 1 : 0, 6.2, dt);
+    state.slideOffset = damp(state.slideOffset, 0, 9.5, dt);
+    state.wishSlide = damp(state.wishSlide, 0, 8.5, dt);
+    state.stormEnergy = Math.max(0, state.stormEnergy - dt * 0.24);
+
+    if (!state.dragging) {
+      const targetVel = state.wishing ? 0.08 : state.zoomed ? 0.10 : state.expanded ? 0.14 : 0.17;
+      state.rotVel = damp(state.rotVel, targetVel, state.stormEnergy > 0.05 ? 1.4 : 3.2, dt);
+      state.rotY += state.rotVel * dt;
+    }
+
+    const exp = smoothstep(state.expandMix);
+    const zm = smoothstep(state.zoomMix);
+    const wm = smoothstep(state.wishMix);
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+
+    const cx = viewW * 0.5;
+    const cy = viewH * 0.51;
+    const unit = Math.min(viewW * 1.06, viewH * 0.80);
+
+    // 3) Dreamy Rosy Stage Backdrop & Glowing Snowy Horizon Floor
+    ctx.fillStyle = "#ffe3ee";
+    ctx.fillRect(0, 0, viewW, viewH);
+
+    const bgGlow = ctx.createRadialGradient(cx, cy * 0.92, unit * 0.04, cx, cy * 0.95, Math.max(viewW, viewH) * 0.68);
+    bgGlow.addColorStop(0, "#f29ab9");
+    bgGlow.addColorStop(0.46, "#f7b5ce");
+    bgGlow.addColorStop(0.80, "#fcd1e2");
+    bgGlow.addColorStop(1, "#ffe3ee");
+    ctx.fillStyle = bgGlow;
+    ctx.fillRect(0, 0, viewW, viewH);
+
+    // Translucent snowy horizon mist floor beneath the tree
+    const floorY = cy + Y_BASE * unit * 0.94;
+    const floorGrad = ctx.createLinearGradient(0, floorY - unit * 0.05, 0, viewH);
+    floorGrad.addColorStop(0, "rgba(255, 240, 246, 0)");
+    floorGrad.addColorStop(0.24, "rgba(255, 244, 249, 0.68)");
+    floorGrad.addColorStop(0.65, "rgba(255, 232, 242, 0.85)");
+    floorGrad.addColorStop(1, "#ffe3ee");
+    ctx.fillStyle = floorGrad;
+    ctx.fillRect(0, floorY - unit * 0.05, viewW, viewH - floorY + unit * 0.05);
+
+    // Warm golden under-tree light pool on snow
+    const underGlow = ctx.createRadialGradient(cx, floorY + unit * 0.04, 4, cx, floorY + unit * 0.04, unit * 0.48);
+    underGlow.addColorStop(0, "rgba(255, 230, 165, 0.44)");
+    underGlow.addColorStop(0.45, "rgba(255, 242, 220, 0.25)");
+    underGlow.addColorStop(1, "rgba(255, 235, 242, 0)");
+    ctx.fillStyle = underGlow;
+    ctx.fillRect(0, floorY - unit * 0.2, viewW, unit * 0.5);
+
+    // Delicate orbital rings in expanded nebula / wish mode
+    const orbitAlpha = Math.max(exp * 0.34, wm * 0.26);
+    if (orbitAlpha > 0.01) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 242, 224, ${orbitAlpha})`;
+      ctx.lineWidth = 1.1;
+      [0.44, 0.64, 0.82].forEach((rx, idx) => {
+        ctx.beginPath();
+        ctx.ellipse(cx, cy - unit * 0.02, unit * rx, unit * (0.20 + idx * 0.08), (idx - 1) * 0.09, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // 4) Build Back (z < 0) and Front (z >= 0) 3D Render Queues around the Botanical Tree
+    const backQueue = [];
+    const frontQueue = [];
+    const maxNebRx = Math.min(1.05, (viewW * 0.44) / Math.max(1, unit * 0.70));
+
+    // 4a. Dual 3D Spiral Ribbons (Gold & Crimson)
+    queueSpiralRibbon(
+      {
+        turns: 5.2,
+        phase: -0.4,
+        t0: 0.04,
+        t1: 0.97,
+        w0: 0.011,
+        w1: 0.028,
+        palette: "gold",
+        nebScaleX: 0.96,
+        nebWaveY: 0.07,
+      },
+      state.rotY,
+      exp,
+      cx,
+      cy,
+      unit,
+      maxNebRx,
+      backQueue,
+      frontQueue
+    );
+
+    queueSpiralRibbon(
+      {
+        turns: 4.5,
+        phase: 2.25,
+        t0: 0.07,
+        t1: 0.93,
+        w0: 0.009,
+        w1: 0.022,
+        palette: "red",
+        nebScaleX: 0.88,
+        nebWaveY: -0.06,
+      },
+      state.rotY,
+      exp,
+      cx,
+      cy,
+      unit,
+      maxNebRx,
+      backQueue,
+      frontQueue
+    );
+
+    // 4b. Live 3D Pine Tufts (for organic rotational parallax)
+    for (const tf of liveTufts) {
+      const theta = tf.theta + state.rotY;
+      const r = coneRadius(tf.t) * tf.rMul * (1 - exp * 0.10);
+      const y3 = Y_APEX + tf.t * TREE_H;
+      const x3 = Math.sin(theta) * r;
+      const z3 = Math.cos(theta) * r;
+      const persp = 1 / (1 - z3 * 0.22);
+      const sx = cx + x3 * unit * persp;
+      const sy = cy + y3 * unit * persp;
+      const sz = tf.size * unit * persp;
+
+      const cmd = {
+        z: z3,
+        draw(g) {
+          g.save();
+          g.globalAlpha = 0.55 * (1 - exp * 0.25);
+          g.drawImage(tuftSprite, sx - sz * 0.5, sy - sz * 0.5, sz, sz);
+          g.restore();
+        },
+      };
+      if (z3 < 0) backQueue.push(cmd);
+      else frontQueue.push(cmd);
+    }
+
+    // 4c. Twinkling Warm Golden Fairy Lights
+    for (const fo of fairyOrbs) {
+      const theta = fo.theta + state.rotY * (1 - exp * 0.25);
+      const treeR = coneRadius(fo.t) * fo.rMul;
+      const treeY = Y_APEX + fo.t * TREE_H;
+      const r = treeR + (fo.nebR - treeR) * exp;
+      const y3 = treeY + (fo.nebY - treeY) * exp;
+      const x3 = Math.sin(theta) * r * (1 + exp * 0.3);
+      const z3 = Math.cos(theta) * r;
+      const persp = 1 / (1 - z3 * 0.24);
+      const sx = cx + x3 * unit * persp;
+      const sy = cy + y3 * unit * persp;
+      const pulse = 0.55 + 0.45 * Math.sin(now * 0.001 * fo.speed + fo.phase);
+      const rad = fo.size * unit * persp * (0.75 + 0.55 * pulse);
+
+      const cmd = {
+        z: z3 + 0.01,
+        draw(g) {
+          const lg = g.createRadialGradient(sx, sy, 0, sx, sy, rad);
+          lg.addColorStop(0, `rgba(255, 252, 224, ${0.95 * pulse})`);
+          lg.addColorStop(0.35, `rgba(255, 218, 120, ${0.55 * pulse})`);
+          lg.addColorStop(1, "rgba(255, 200, 90, 0)");
+          g.fillStyle = lg;
+          g.beginPath();
+          g.arc(sx, sy, rad, 0, Math.PI * 2);
+          g.fill();
+        },
+      };
+      if (z3 < 0) backQueue.push(cmd);
+      else frontQueue.push(cmd);
+    }
+
+    // 4d. Glossy Baubles, Candy Canes & Mini Faceted Gold Stars
+    for (const b of baubles) {
+      const localExp = smoothstep((state.expandMix - b.delay) / Math.max(0.01, 1 - b.delay));
+      const treeTheta = b.theta + state.rotY;
+      const nebTheta = b.nebTheta + state.rotY * 0.45;
+      const treeR = coneRadius(b.t) * b.rMul;
+      const treeY = Y_APEX + b.t * TREE_H;
+
+      const xTree = Math.sin(treeTheta) * treeR;
+      const zTree = Math.cos(treeTheta) * treeR;
+      const xNeb = Math.sin(nebTheta) * b.nebR * 1.24;
+      const zNeb = Math.cos(nebTheta) * b.nebR * 0.78;
+
+      const x3 = xTree + (xNeb - xTree) * localExp;
+      const y3 = treeY + (b.nebY - treeY) * localExp;
+      const z3 = zTree + (zNeb - zTree) * localExp;
+      const persp = 1 / (1 - z3 * 0.25);
+      const sx = cx + x3 * unit * persp;
+      const sy = cy + y3 * unit * persp;
+      const sz = b.size * unit * persp * (1 + localExp * 0.14);
+
+      const cmd = {
+        z: z3 + 0.02,
+        draw(g) {
+          g.save();
+          if (z3 < -0.05) g.globalAlpha = 0.72;
+          g.translate(sx, sy);
+          if (b.tilt) g.rotate(b.tilt + Math.sin(now * 0.0015 + b.t * 5) * 0.06);
+          if (b.kind === "candy") {
+            g.drawImage(b.sprite, -sz * 0.4, -sz * 0.55, sz * 0.8, sz * 1.1);
+          } else {
+            g.drawImage(b.sprite, -sz * 0.5, -sz * 0.5, sz, sz);
+          }
+          g.restore();
+        },
+      };
+      if (z3 < 0) backQueue.push(cmd);
+      else frontQueue.push(cmd);
+    }
+
+    // 4e. 7 Wrapped 3D Gift Boxes
+    GIFTS.forEach((gf, idx) => {
+      const theta = gf.theta + state.rotY * 0.45;
+      const xTree = Math.sin(theta) * gf.r;
+      const zTree = Math.cos(theta) * gf.r;
+      const yTree = Y_BASE + 0.032;
+
+      const nebTheta = gf.theta * 1.12 + state.rotY * 0.30;
+      const xNeb = Math.sin(nebTheta) * gf.nebR * maxNebRx;
+      const zNeb = Math.cos(nebTheta) * gf.nebR * 0.65;
+      const yNeb = gf.nebY + Math.sin(now * 0.0018 + idx) * 0.02;
+
+      const x3 = xTree + (xNeb - xTree) * exp;
+      const y3 = yTree + (yNeb - yTree) * exp;
+      const z3 = zTree + (zNeb - zTree) * exp;
+      const persp = 1 / (1 - z3 * 0.22);
+      const sx = cx + x3 * unit * persp;
+      const sy = cy + y3 * unit * persp;
+      const bw = gf.w * unit * persp * (1 - exp * 0.08);
+      const bh = gf.h * unit * persp * (1 - exp * 0.08);
+      const tilt = gf.tilt * exp;
+
+      const cmd = {
+        z: z3 + 0.12,
+        draw(g) {
+          g.save();
+          if (wm > 0.02) g.globalAlpha = Math.max(0.25, 1 - wm * 0.7);
+          draw3DGiftBox(g, sx, sy, bw, bh, gf.box, gf.rib, theta, tilt);
+          g.restore();
+        },
+      };
+      if (z3 < -0.18) backQueue.push(cmd);
+      else frontQueue.push(cmd);
+    });
+
+    // 4f. All 14 Polaroid Photo Cards (hidden smoothly during Blessing Postcard Mode)
+    const polaroidVis = 1 - wm;
+    if (polaroidVis > 0.01) {
+      const nebSpanX = Math.min(viewW * 0.36, unit * 0.56);
+      const nebSpanY = Math.min(viewH * 0.33, unit * 0.38);
+
+      polaroidCards.forEach((card) => {
+        const ts = card.treeSlot;
+        const ns = card.nebSlot;
+
+        const theta = ts.theta + state.rotY;
+        const treeR = coneRadius(ts.t) * 0.96 + 0.035;
+        const xTree = Math.sin(theta) * treeR;
+        const yTree = Y_APEX + ts.t * TREE_H;
+        const zTree = Math.cos(theta) * treeR;
+
+        const treePersp = 1 / (1 - zTree * 0.25);
+        const sxTree = cx + xTree * unit * treePersp;
+        const syTree = cy + yTree * unit * treePersp;
+
+        // Viewport-safe orbital coordinates in nebula mode so zero cards ever clip on narrow phones
+        const driftX = Math.sin(now * 0.0011 + card.idx * 0.9) * 5;
+        const driftY = Math.cos(now * 0.0013 + card.idx * 0.7) * 5;
+        const sxNeb = cx + ns.ux * nebSpanX + driftX;
+        const syNeb = cy + ns.uy * nebSpanY + driftY;
+
+        const sx = sxTree + (sxNeb - sxTree) * exp;
+        const sy = syTree + (syNeb - syTree) * exp;
+        const z3 = zTree + (ns.nz + 0.35 - zTree) * exp;
+
+        const treeCardW = unit * 0.128 * treePersp;
+        const nebCardW = Math.min(viewW * 0.185, unit * 0.145) * ns.scale;
+        const cw = treeCardW + (nebCardW - treeCardW) * exp;
+        const ch = cw * 1.275;
+        const tilt = ts.tilt + (ns.tilt - ts.tilt) * exp;
+
+        const backDim = zTree < -0.04 ? Math.max(0.25, 0.78 + zTree * 1.1) : 1.0;
+        const cardAlpha = polaroidVis * (backDim + (1 - backDim) * exp);
+
+        card.lastScreen = { x: sx, y: sy, w: cw, h: ch, tilt };
+
+        if (cardAlpha > 0.35 && !(zm > 0.4 && card.idx === state.activePhoto)) {
+          card.hitBox = { x: sx, y: sy, w: cw, h: ch, z: z3, tilt };
+        } else {
+          card.hitBox = { x: 0, y: 0, w: 0, h: 0, z: -9, tilt: 0 };
+        }
+
+        if (zm > 0.01 && card.idx === state.activePhoto) {
+          return;
+        }
+
+        const cmd = {
+          z: z3 + 0.18,
+          draw(g) {
+            g.save();
+            g.globalAlpha = cardAlpha;
+            g.translate(sx, sy);
+            g.rotate(tilt);
+
+            g.shadowColor = "rgba(68, 16, 38, 0.26)";
+            g.shadowBlur = 14;
+            g.shadowOffsetY = 6;
+            g.drawImage(card.photo.cardSprite, -cw * 0.5, -ch * 0.5, cw, ch);
+            g.restore();
+          },
+        };
+
+        if (zTree < -0.04 && exp < 0.35) backQueue.push(cmd);
+        else frontQueue.push(cmd);
+      });
+    } else {
+      polaroidCards.forEach((c) => {
+        c.hitBox = { x: 0, y: 0, w: 0, h: 0, z: -9, tilt: 0 };
+      });
+    }
+
+    // 5) Draw Back 3D Queue -> Center Botanical Pine Tree -> Top 3D Star -> Front 3D Queue
+    backQueue.sort((a, b) => a.z - b.z);
+    for (const item of backQueue) item.draw(ctx);
+
+    // Draw Pre-Baked Lush Botanical Evergreen Tree
+    const treeScale = 1 - exp * 0.11;
+    const spriteH = TREE_H * 1.21 * unit * treeScale;
+    const spriteW = spriteH * (treeSprite.width / treeSprite.height);
+    const treeCenterY = cy + ((Y_APEX + Y_BASE) * 0.5) * unit + unit * 0.01;
+    ctx.save();
+    ctx.globalAlpha = 1 - exp * 0.08;
+    ctx.drawImage(treeSprite, cx - spriteW * 0.5, treeCenterY - spriteH * 0.5, spriteW, spriteH);
+    ctx.restore();
+
+    // Draw Top Glowing 10-Facet Beveled 3D Golden Star
+    const starY = cy + (Y_APEX - 0.025) * unit * treeScale;
+    const starR = unit * 0.072 * (1 - exp * 0.06);
+    const starHalo = ctx.createRadialGradient(cx, starY, starR * 0.1, cx, starY, starR * 2.4);
+    starHalo.addColorStop(0, "rgba(255, 245, 190, 0.82)");
+    starHalo.addColorStop(0.4, "rgba(255, 214, 112, 0.32)");
+    starHalo.addColorStop(1, "rgba(255, 210, 110, 0)");
+    ctx.fillStyle = starHalo;
+    ctx.beginPath();
+    ctx.arc(cx, starY, starR * 2.4, 0, Math.PI * 2);
+    ctx.fill();
+    drawFacetedStar(ctx, cx, starY, starR, starR * 0.43, Math.sin(now * 0.0012) * 0.06);
+
+    frontQueue.sort((a, b) => a.z - b.z);
+    for (const item of frontQueue) item.draw(ctx);
+
+    // 6) Ambient Drifting Snowflakes & Swirling Wind-Snow Storm
+    const stormMul = 1 + state.stormEnergy * 4.8;
+    for (const sf of snowflakes) {
+      sf.y += sf.vy * dt * stormMul;
+      sf.x += (sf.vx + state.stormEnergy * 0.36 + Math.sin(now * 0.0012 + sf.rot) * 0.012) * dt;
+      sf.rot += sf.vrot * dt * stormMul;
+      if (sf.y > 1.06) {
+        sf.y = -0.06;
+        sf.x = Math.random();
       }
-    } else if (!state.isDragging) {
-      const idleSpeed = state.snowSwirl ? 0.015 : state.demo ? 0.0075 : state.galaxy ? 0.0038 : 0.0026;
-      state.rotVelocity += (idleSpeed - state.rotVelocity) * 0.04;
-      state.rotY += state.rotVelocity;
-    }
-    treeGroup.rotation.y = state.rotY;
+      if (sf.x > 1.06) sf.x -= 1.12;
+      if (sf.x < -0.06) sf.x += 1.12;
 
-    // 3. Galaxy morph interpolation
-    const targetMix = state.galaxy ? 1 : 0;
-    state.galaxyMix += (targetMix - state.galaxyMix) * 0.055;
-    const m = state.galaxyMix;
-
-    // Morph pine particles
-    const pArr = pineGeo.attributes.position.array;
-    for (let i = 0; i < PINE_COUNT; i++) {
-      const i3 = i * 3;
-      pArr[i3] = pineTreePos[i3] + (pineGalaxyPos[i3] - pineTreePos[i3]) * m;
-      pArr[i3 + 1] = pineTreePos[i3 + 1] + (pineGalaxyPos[i3 + 1] - pineTreePos[i3 + 1]) * m;
-      pArr[i3 + 2] = pineTreePos[i3 + 2] + (pineGalaxyPos[i3 + 2] - pineTreePos[i3 + 2]) * m;
-    }
-    pineGeo.attributes.position.needsUpdate = true;
-    pineMat.size = 0.34 - m * 0.19;
-    pineMat.opacity = 0.98 - m * 0.28;
-
-    // Morph fairy lights
-    const lArr = lightGeo.attributes.position.array;
-    for (let i = 0; i < LIGHT_COUNT; i++) {
-      const i3 = i * 3;
-      lArr[i3] = lightTreePos[i3] + (lightGalaxyPos[i3] - lightTreePos[i3]) * m;
-      lArr[i3 + 1] = lightTreePos[i3 + 1] + (lightGalaxyPos[i3 + 1] - lightTreePos[i3 + 1]) * m;
-      lArr[i3 + 2] = lightTreePos[i3 + 2] + (lightGalaxyPos[i3 + 2] - lightTreePos[i3 + 2]) * m;
-    }
-    lightGeo.attributes.position.needsUpdate = true;
-    lightMat.size = 0.20 + m * 0.10 + Math.sin(now * 0.004) * 0.025;
-
-    // Shrink/hide solid core, fade ribbons & gifts during galaxy mode
-    const treeVis = Math.max(0, 1 - m * 1.45);
-    coreCone.scale.setScalar(Math.max(0.001, treeVis));
-    coreCone.visible = treeVis > 0.04;
-    goldRibbon.material.opacity = 0.96 * treeVis;
-    redRibbon.material.opacity = 0.96 * treeVis;
-    goldRibbon.visible = redRibbon.visible = treeVis > 0.02;
-    giftsGroup.scale.setScalar(0.35 + 0.65 * treeVis);
-    giftsGroup.visible = treeVis > 0.05;
-    groundMesh.material.opacity = 0.9 * treeVis;
-
-    // Animate top star
-    topStar.rotation.y = now * 0.0012;
-    const starPulse = 1.75 + Math.sin(now * 0.0035) * 0.28;
-    starHalo.scale.set(starPulse, starPulse, 1);
-    starGroup.position.y = (TREE_TOP + 0.18) * (1 - m) + 1.05 * m;
-
-    // Morph ornaments
-    for (const o of ornaments) {
-      const ud = o.userData;
-      o.position.lerpVectors(ud.treeP, ud.galP, m);
-      o.scale.setScalar(ud.baseScale * (1 - m * 0.25));
-    }
-
-    // Morph polaroid frames
-    if (state.highlightTimer > 0) state.highlightTimer--;
-    for (const p of polaroids) {
-      const ud = p.userData;
-      p.position.lerpVectors(ud.treePos, ud.galPos, m);
-      p.position.y += Math.sin(now * 0.0018 + ud.phase) * (0.015 + m * 0.045);
-
-      p.rotation.x = ud.treeRot.x + (ud.galRot.x - ud.treeRot.x) * m;
-      p.rotation.y = ud.treeRot.y + shortestAngleDiff(ud.treeRot.y, ud.galRot.y) * m;
-      p.rotation.z = ud.treeRot.z + (ud.galRot.z - ud.treeRot.z) * m;
-
-      ud.dropShadow.material.opacity = 0.85 * (1 - m * 0.7);
-      const isHi = state.highlightIdx === ud.idx && state.highlightTimer > 0;
-      const hiBoost = isHi ? 1.18 + Math.sin(now * 0.012) * 0.04 : 1.0;
-      const targetScale = ud.baseScale * (1 + m * 0.22) * hiBoost;
-      const curScale = p.scale.x;
-      p.scale.setScalar(curScale + (targetScale - curScale) * 0.12);
-    }
-
-    // 4. Swirling 3D snow
-    const sArr = snowGeo.attributes.position.array;
-    const swirl = state.snowSwirl ? 1 : 0;
-    for (let i = 0; i < SNOW_COUNT; i++) {
-      const i3 = i * 3;
-      const sp = snowSpeeds[i] * (swirl ? 2.6 : 1.0);
-      sArr[i3 + 1] -= sp;
-      if (swirl) {
-        const x = sArr[i3];
-        const z = sArr[i3 + 2];
-        const ang = 0.025;
-        sArr[i3] = x * Math.cos(ang) - z * Math.sin(ang);
-        sArr[i3 + 2] = x * Math.sin(ang) + z * Math.cos(ang);
+      const fx = sf.x * viewW;
+      const fy = sf.y * viewH;
+      if (sf.crystal) {
+        drawCrystalSnowflake(ctx, fx, fy, sf.r, sf.rot, sf.alpha);
       } else {
-        sArr[i3] += Math.sin(now * 0.001 + i) * 0.003;
-      }
-      if (sArr[i3 + 1] < -3.6) {
-        sArr[i3 + 1] = 7.4;
-        sArr[i3] = (Math.random() - 0.5) * 14;
-        sArr[i3 + 2] = (Math.random() - 0.5) * 14;
+        ctx.fillStyle = `rgba(255, 255, 255, ${sf.alpha})`;
+        ctx.beginPath();
+        ctx.arc(fx, fy, sf.r, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
-    snowGeo.attributes.position.needsUpdate = true;
 
-    // 5. Render 3D & 2D ambient overlays
-    renderer.render(scene, camera);
-    updateAmbientFX(now);
+    // 7) Romantic Dusty Mauve-Plum Vignette Overlay (for Photo Zoom & Blessing Modes)
+    const dimMix = Math.max(zm, wm);
+    if (dimMix > 0.01) {
+      const vig = ctx.createRadialGradient(cx, cy, unit * 0.1, cx, cy, Math.max(viewW, viewH) * 0.78);
+      vig.addColorStop(0, `rgba(136, 56, 90, ${0.46 * dimMix})`);
+      vig.addColorStop(0.7, `rgba(122, 46, 78, ${0.62 * dimMix})`);
+      vig.addColorStop(1, `rgba(150, 72, 104, ${0.42 * dimMix})`);
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, viewW, viewH);
+    }
+
+    // 8) Foreground In-Canvas Silky High-Res Polaroid Zoom Layer
+    if (zm > 0.01) {
+      const activeCard = polaroidCards[state.activePhoto];
+      const from = activeCard.lastScreen;
+      const isLand = !!activeCard.photo.landscape;
+
+      const maxZoomH = viewH * 0.80;
+      const maxZoomW = viewW * 0.84;
+      const aspect = isLand ? 1.14 : 0.775; // w / h
+      let targetH = maxZoomH;
+      let targetW = targetH * aspect;
+      if (targetW > maxZoomW) {
+        targetW = maxZoomW;
+        targetH = targetW / aspect;
+      }
+
+      const dragShift = state.dragging ? state.swipeDeltaX * 0.85 : 0;
+      const slideShift = state.slideOffset * viewW * 0.42;
+
+      const zx = from.x + (cx + dragShift + slideShift - from.x) * zm;
+      const zy = from.y + (cy - from.y) * zm;
+      const zw = from.w + (targetW - from.w) * zm;
+      const zh = from.h + (targetH - from.h) * zm;
+      const zTilt = from.tilt * (1 - zm) + (dragShift / viewW) * 0.12 * zm;
+
+      drawZoomedHighResPolaroid(ctx, activeCard, zx, zy, zw, zh, zTilt, 1);
+    }
+
+    // 9) Foreground Holiday Postcard Arcs & Editorial Bilingual Blessing Layer
+    if (wm > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = wm;
+
+      const cardW = Math.min(viewW * 0.20, unit * 0.22, 128);
+      const cardH = cardW * 0.68;
+      const arcSpanX = Math.min(viewW * 0.38, unit * 0.44);
+
+      // Top 4-card arc & Bottom 4-card arc (exact layout from reference!)
+      for (let i = 0; i < 8; i++) {
+        const isTop = i < 4;
+        const col = i % 4; // 0..3
+        const u = (col / 3) * 2 - 1; // -1..1
+        const tx = cx + u * arcSpanX;
+        const arcCurve = (1 - u * u) * (isTop ? -unit * 0.035 : unit * 0.035);
+        const baseY = isTop ? cy - unit * 0.34 : cy + unit * 0.34;
+        const flyOffset = (1 - wm) * (isTop ? -60 : 60);
+        const ty = baseY + arcCurve + flyOffset;
+        const tilt = isTop ? u * 0.14 : -u * 0.14;
+        const bItem = BLESSINGS[i];
+        drawHolidayPostcard(ctx, tx, ty, cardW, cardH, tilt, bItem.card, bItem.dark, i === state.wishIndex);
+      }
+
+      // Large Center Editorial Serif English + Chinese Blessing Text
+      const activeBless = BLESSINGS[state.wishIndex];
+      const textShiftX = (state.dragging ? state.swipeDeltaX * 0.45 : 0) + state.wishSlide * viewW * 0.28;
+      const textRiseY = (1 - wm) * 18;
+
+      ctx.save();
+      ctx.translate(cx + textShiftX, cy - unit * 0.03 + textRiseY);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.shadowColor = "rgba(68, 14, 36, 0.48)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 3;
+
+      const enSize = Math.max(20, Math.min(36, Math.round(Math.min(viewW * 0.072, unit * 0.072))));
+      const lineGap = enSize * 1.24;
+      ctx.fillStyle = "#fff5dc";
+      ctx.font = `400 ${enSize}px Georgia, "Times New Roman", serif`;
+      ctx.fillText(activeBless.en1, 0, -lineGap * 1.05);
+      ctx.fillText(activeBless.en2, 0, -lineGap * 0.05);
+      ctx.font = `italic 400 ${enSize}px Georgia, "Times New Roman", serif`;
+      ctx.fillText(activeBless.en3, 0, lineGap * 0.95);
+
+      const cnSize = Math.max(14, Math.min(20, Math.round(enSize * 0.54)));
+      ctx.fillStyle = "rgba(255, 244, 232, 0.94)";
+      ctx.font = `400 ${cnSize}px "Songti SC", "STSong", "Noto Serif SC", "Microsoft YaHei", serif`;
+      ctx.fillText(activeBless.cn, 0, lineGap * 2.1);
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    ctx.restore();
   }
 
-  requestAnimationFrame(animate);
+  syncButtons();
+  requestAnimationFrame(renderFrame);
 })();
