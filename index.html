@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#fdeaf2" />
+  <title>冬日来信 · 圣诞相册</title>
+  <meta name="description" content="点亮专属圣诞树，珍藏每一帧温暖瞬间 · Magic Christmas" />
+  <meta property="og:title" content="冬日来信 · 圣诞相册" />
+  <meta property="og:description" content="点亮专属圣诞树，珍藏每一帧温暖瞬间" />
+  <meta property="og:image" content="photos/02.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loading overlay -->
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-star" aria-hidden="true">✦</div>
+    <div class="loader-title">MAGIC CHRISTMAS</div>
+    <div class="loader-sub">正在点亮专属圣诞树…</div>
+    <div class="loader-bar"><div id="loaderFill" class="loader-bar-fill"></div></div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand" aria-label="Magic Christmas">
+        <svg class="brand-star" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="currentColor" d="M12 1.5C12.9 7.1 16.9 11.1 22.5 12C16.9 12.9 12.9 16.9 12 22.5C11.1 16.9 7.1 12.9 1.5 12C7.1 11.1 11.1 7.1 12 1.5Z" />
+        </svg>
+        <span class="brand-text">MAGIC CHRISTMAS</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnMusic" class="pill-btn pill-top" type="button" aria-pressed="false">
+          <span class="btn-icon music-icon" aria-hidden="true">♫</span>
+          <span>音乐</span>
+        </button>
+        <button id="btnGesture" class="pill-btn pill-top" type="button" aria-pressed="false">
+          <span>开启手势</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3D Interactive Stage -->
+    <main class="stage-wrap">
+      <div class="stage-card" id="stageCard">
+        <canvas id="sceneCanvas"></canvas>
+        <!-- Ambient floating 2D snowflakes & sparks overlay -->
+        <canvas id="fxCanvas" aria-hidden="true"></canvas>
+        <!-- Floating wish ribbons layer -->
+        <div id="wishLayer" class="wish-layer" aria-hidden="true"></div>
+        <!-- Soft vignette edge mask so stage blends seamlessly into blush page -->
+        <div class="stage-feather" aria-hidden="true"></div>
+      </div>
+
+      <!-- Optional Camera Gesture PIP -->
+      <div id="gestureHud" class="gesture-hud hidden" aria-live="polite">
+        <video id="gestureVideo" playsinline muted autoplay></video>
+        <div id="gestureStatus" class="gesture-status">左右挥手旋转 · 挥动双手展开</div>
+      </div>
+    </main>
+
+    <!-- Bottom Controls -->
+    <footer class="controls">
+      <div class="btn-row btn-row-top">
+        <button id="btnGalaxy" class="pill-btn" type="button" aria-pressed="false">展开星河</button>
+        <button id="btnSnow" class="pill-btn" type="button" aria-pressed="false">旋转风雪</button>
+        <button id="btnBless" class="pill-btn" type="button">送祝福</button>
+        <button id="btnDemo" class="pill-btn" type="button" aria-pressed="false">演示</button>
+      </div>
+      <div class="btn-row btn-row-bottom">
+        <button id="btnPrev" class="pill-btn pill-nav" type="button">上张</button>
+        <button id="btnView" class="pill-btn pill-primary" type="button">看照片</button>
+        <button id="btnNext" class="pill-btn pill-nav" type="button">下张</button>
+      </div>
+      <p class="hint-text">轻点相框看大图 · 左右滑动换照片 · 再点收起</p>
+    </footer>
+  </div>
+
+  <!-- Polaroid Photo Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="查看照片">
+    <button id="lbPrev" class="lb-arrow lb-arrow-left" type="button" aria-label="上一张">‹</button>
+    <div id="lbCard" class="lb-polaroid">
+      <div class="lb-photo-frame">
+        <img id="lbImg" src="" alt="回忆照片" draggable="false" />
+      </div>
+      <div class="lb-caption-bar">
+        <span id="lbCaption" class="lb-caption">Winter Memory</span>
+        <span id="lbCounter" class="lb-counter">01 / 14</span>
+      </div>
+    </div>
+    <button id="lbNext" class="lb-arrow lb-arrow-right" type="button" aria-label="下一张">›</button>
+    <div id="lbDots" class="lb-dots" aria-hidden="true"></div>
+    <div class="lb-tip">轻点收起 · 左右滑动切换</div>
+  </div>
+
+  <!-- Blessing Letter Modal -->
+  <div id="blessModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="冬日来信">
+    <div class="modal-card">
+      <div class="modal-badge">✦ 冬日来信 ✦</div>
+      <h2 class="modal-title">Merry Christmas</h2>
+      <p class="modal-body" id="blessText">
+        把这一年里闪闪发光的瞬间，<br />
+        悄悄挂在属于我们的圣诞树上。<br />
+        愿新雪落下时，温柔与惊喜都如约而至，<br />
+        愿你平安喜乐，万事胜意，岁岁常欢愉。
+      </p>
+      <div class="modal-sign">—— 致最珍贵的你 · 2026 冬</div>
+      <div class="modal-actions">
+        <button id="btnMoreWish" class="pill-btn pill-primary pill-sm" type="button">再送一次祝福 ✨</button>
+        <button id="btnCloseBless" class="pill-btn pill-sm" type="button">收起信件</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="lib/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
